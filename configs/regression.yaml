@@ -1,0 +1,5 @@
+# Metric values are fractions; 0.01 means one absolute percentage point.
+max_map_drop: 0.01
+max_recall_drop: 0.02
+# Only explicitly named experimental changes may differ; data/metric scope cannot.
+allow_config_changes: []

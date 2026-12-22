@@ -1,0 +1,9 @@
+﻿kind,hint,count
+FN,class_confusion_overlap,94
+FN,localization_overlap,423
+FN,no_same_class_overlap,1210
+FN,same_class_candidate_present,15
+FP,class_confusion_overlap,92
+FP,duplicate_or_competing_detection,94
+FP,localization_overlap,266
+FP,no_annotated_overlap,205

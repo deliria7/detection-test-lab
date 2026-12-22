@@ -1,0 +1,18 @@
+# Install a compatible torch/torchvision CUDA build first (see README).
+# The tested machine uses torch 2.11.0+cu130 / torchvision 0.26.0+cu130.
+torch>=2.7
+torchvision>=0.22
+ultralytics==8.4.84
+opencv-python==4.13.0.92
+numpy==2.4.3
+pandas==3.0.3
+PyYAML==6.0.3
+Pillow==12.1.1
+pytest==9.1.1
+pycocotools==2.0.11
+requests==2.33.1
+matplotlib==3.10.8
+fastapi==0.161.1
+uvicorn==0.54.0
+httpx==0.28.1
+psutil==7.2.2

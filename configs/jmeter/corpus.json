@@ -1,0 +1,352 @@
+[
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000001353.jpg",
+    "image_id": 1353,
+    "width": 375,
+    "height": 500,
+    "sha256": "1cccef217a1e5eec2acc74d7c08a105da3ef6fdb8514e221cdea9b0b373b60ea"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000003156.jpg",
+    "image_id": 3156,
+    "width": 443,
+    "height": 640,
+    "sha256": "3c929365d99581f03b70a810819df4781ac024d88dec7e592229cbea7489a779"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000007511.jpg",
+    "image_id": 7511,
+    "width": 640,
+    "height": 480,
+    "sha256": "105e70c573b87d7e3f034e1dc08cedcced39be4e52197139f52616c920dda3d7"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000007784.jpg",
+    "image_id": 7784,
+    "width": 500,
+    "height": 375,
+    "sha256": "2b472f58ae604977c3c288320aed7fa8823043758e1b40b9cede91921d7154eb"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000010995.jpg",
+    "image_id": 10995,
+    "width": 640,
+    "height": 480,
+    "sha256": "19ee23abae8a3da6b5914987e991ea9ee8a9743309ae17db732426c8fa860fe2"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000012748.jpg",
+    "image_id": 12748,
+    "width": 480,
+    "height": 640,
+    "sha256": "9ccd35fa48729821628123c5d2a57742f49ece28f9813817cfd0ea3867f40831"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000013774.jpg",
+    "image_id": 13774,
+    "width": 640,
+    "height": 480,
+    "sha256": "d4a83955582202cd1c3586807245cec71bb38c856eee74d452c1ca752eed8655"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000014226.jpg",
+    "image_id": 14226,
+    "width": 640,
+    "height": 480,
+    "sha256": "7342b8ee76ae63bfa942cb6849300cb39618b2453b2a51ef48650970bdeb837a"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000016451.jpg",
+    "image_id": 16451,
+    "width": 612,
+    "height": 612,
+    "sha256": "83fade2162445d292c33005ad31d9ad05de5a4691489b0762bc81ec401cb2cbc"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000017182.jpg",
+    "image_id": 17182,
+    "width": 640,
+    "height": 428,
+    "sha256": "0ec7cbf35b5ff0352f9da0653eda2aaf5b578e7f2b5c8480c5b6c19fd2435141"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000017714.jpg",
+    "image_id": 17714,
+    "width": 640,
+    "height": 480,
+    "sha256": "ff331d262fea90025ec3b628757b047259f244b5a65550b1d0d079578179387a"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000018193.jpg",
+    "image_id": 18193,
+    "width": 640,
+    "height": 480,
+    "sha256": "ee9037876bab7f2b504cd4be49144bbde27f32ddc05361cd6f3c843c947dd911"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000018380.jpg",
+    "image_id": 18380,
+    "width": 640,
+    "height": 426,
+    "sha256": "5f019938d891305fab6ae0d0e9edc79e0d74407cdbd0ecce324aada0ab93a86e"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000018833.jpg",
+    "image_id": 18833,
+    "width": 640,
+    "height": 426,
+    "sha256": "3aaed3d8164deb6f7e5e18f3b1b3fc1b481d32078b342a07b629a7bdefc14e4d"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000019432.jpg",
+    "image_id": 19432,
+    "width": 640,
+    "height": 480,
+    "sha256": "fa54de5a592c892ed3aceb11ebacff27abad01dc3bcef308943b097c1d65c0f0"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000021879.jpg",
+    "image_id": 21879,
+    "width": 640,
+    "height": 427,
+    "sha256": "e18240615b9733cad806a5fca799dfbec344f98f5585722305e99a57346c76cc"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000022479.jpg",
+    "image_id": 22479,
+    "width": 640,
+    "height": 605,
+    "sha256": "9f09af60f0a4f214a8b34ff6badbd25111cd8438c39097197a629255408cdb75"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000023023.jpg",
+    "image_id": 23023,
+    "width": 612,
+    "height": 612,
+    "sha256": "6c33ee9f7ee0332811ba3612c8ffa3636cbbe503e3b6f8c1f7f6ca0f2703ca3d"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000023937.jpg",
+    "image_id": 23937,
+    "width": 640,
+    "height": 428,
+    "sha256": "7789236aff12bffa0cf4ab954fb68531bea594d42e78cb80bbeac45175c5e144"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000024027.jpg",
+    "image_id": 24027,
+    "width": 500,
+    "height": 375,
+    "sha256": "63901c04b597683789f649524a489ad0d6bcf03929ec3fa334278b8a69fe369d"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000025593.jpg",
+    "image_id": 25593,
+    "width": 640,
+    "height": 480,
+    "sha256": "83bafce2fe5f41a25e6f0e0f43c7e6d972641f0c3fdbb26441877366a5cb77ed"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000026941.jpg",
+    "image_id": 26941,
+    "width": 640,
+    "height": 427,
+    "sha256": "2e4081f3a5a5a747adb86d3f85dbd3e22db944ba8c2aa3f6119cb4146de4d2ad"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000027186.jpg",
+    "image_id": 27186,
+    "width": 640,
+    "height": 428,
+    "sha256": "2e60a537145c388aba560db6312aecd5fddf5bce7a8f75adfd06492bdcd34e2e"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000028449.jpg",
+    "image_id": 28449,
+    "width": 640,
+    "height": 427,
+    "sha256": "520039fa3e2dad9a09632c7f5c5babb2ac30ce78137d3d140372ea6d43cd3ff2"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000029393.jpg",
+    "image_id": 29393,
+    "width": 500,
+    "height": 375,
+    "sha256": "378763dec71a25c7cb44ff9e345c84ca0fe2d8bf993b88775c360549edf3b733"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000032038.jpg",
+    "image_id": 32038,
+    "width": 333,
+    "height": 500,
+    "sha256": "5afb15a7ca2105d97e1f3a095dcbb1bdbe92232b1aaad9b7ab3bca63ee8adc3d"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000032570.jpg",
+    "image_id": 32570,
+    "width": 640,
+    "height": 427,
+    "sha256": "f193d982ca276820bb038610d4ac45fb2de46715510186b834c984a7f099a365"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000032735.jpg",
+    "image_id": 32735,
+    "width": 640,
+    "height": 427,
+    "sha256": "309105454f28c30038cce8c44d48300b626548477957b3d056bfacf9da3127e4"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000033759.jpg",
+    "image_id": 33759,
+    "width": 640,
+    "height": 457,
+    "sha256": "1752e2ea7125cfc42c0b5e73390e647f98d0e32d7df9c528f6e839b108d672b7"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000035062.jpg",
+    "image_id": 35062,
+    "width": 425,
+    "height": 640,
+    "sha256": "ced2374ae4276360bd7ca8f1aa2cf46bfebd62af2ac1eaa04a8e64fccc150333"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000035326.jpg",
+    "image_id": 35326,
+    "width": 640,
+    "height": 480,
+    "sha256": "585b9ab944861e297b49d352117de3ab59a5c3bd55f3a298bdf91b7a3a544678"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000036539.jpg",
+    "image_id": 36539,
+    "width": 427,
+    "height": 640,
+    "sha256": "e16c9d4bab618469d1d841a4b905fa01232f42c0f18884b349b243b736c66d86"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000037751.jpg",
+    "image_id": 37751,
+    "width": 640,
+    "height": 480,
+    "sha256": "5c19f466d3c9d49f855b98ce907e7452dcac3349e1a4f9977a18a0c9fdaf5a0c"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000038829.jpg",
+    "image_id": 38829,
+    "width": 640,
+    "height": 427,
+    "sha256": "73f5b0fe070aaec65bbb7263d16d3d717a75304333fe939dcf086bd85d6ff2f9"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000039484.jpg",
+    "image_id": 39484,
+    "width": 640,
+    "height": 437,
+    "sha256": "dd5ee58026d819fb399dff4339efd842c936746c404abda74ad42cc2a499bc5b"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000039951.jpg",
+    "image_id": 39951,
+    "width": 640,
+    "height": 445,
+    "sha256": "471847fe98e8c4672ed59c9cc73fe3699c9654152f667a65a586fb2c24500834"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000041635.jpg",
+    "image_id": 41635,
+    "width": 640,
+    "height": 480,
+    "sha256": "a894f9b6c0edc1dd58214d1fcc3b469e6c98b2c9c4c2e04930408d790841ab40"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000042528.jpg",
+    "image_id": 42528,
+    "width": 640,
+    "height": 495,
+    "sha256": "842d6691981b2204da0e59afb546a251846336ae71e1e95f6dd87b346d0a5efc"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000042563.jpg",
+    "image_id": 42563,
+    "width": 624,
+    "height": 640,
+    "sha256": "fbf3f5a306636048f1c1400d5eda16b2103160d0088adee63eb4c26fdb95fcfa"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000042889.jpg",
+    "image_id": 42889,
+    "width": 375,
+    "height": 500,
+    "sha256": "8a5181cdf9425417913d378a6f64833e606586202e9297ad308c4c95fc38e025"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000043581.jpg",
+    "image_id": 43581,
+    "width": 640,
+    "height": 427,
+    "sha256": "9288cbba23a3f1a399f8e6825f6c37e2a24491b8225cd1635a60327c423fbf2f"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000044068.jpg",
+    "image_id": 44068,
+    "width": 480,
+    "height": 640,
+    "sha256": "f87295880cbe28c49af27753a63cf939b78192da5dfed7d01d9a8087b8976af3"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000044652.jpg",
+    "image_id": 44652,
+    "width": 640,
+    "height": 427,
+    "sha256": "807b8765af872023b004a7b2bf0f158c8a176dfa8c07d405f107eb9857c4b2e3"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000047571.jpg",
+    "image_id": 47571,
+    "width": 639,
+    "height": 640,
+    "sha256": "0398da07fb61f7dd096005253c01a669358c81507ac913c2d86fdd8ca396853a"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000049060.jpg",
+    "image_id": 49060,
+    "width": 640,
+    "height": 411,
+    "sha256": "24fdb66de0ab05eab30ceeceba3b4725084e075b8e40d91bb9d28201cd70b484"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000049091.jpg",
+    "image_id": 49091,
+    "width": 640,
+    "height": 428,
+    "sha256": "dfbab4608aea75760036a4e366130ef5bfb49d5f8699c77ec14f36154924bb74"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000050380.jpg",
+    "image_id": 50380,
+    "width": 640,
+    "height": 427,
+    "sha256": "df1d17f3f65d75e67dc90f14c701fa65c097c8ac0a2e0d1b7bd226018fc57722"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000050896.jpg",
+    "image_id": 50896,
+    "width": 640,
+    "height": 640,
+    "sha256": "6749a935b073e9a3958a463675fd201b81c66eaa1b0517bdd44d040146e17e5c"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000052007.jpg",
+    "image_id": 52007,
+    "width": 480,
+    "height": 640,
+    "sha256": "83345dfd3d5402861ec0a5ae0767b01439733c798cf81637b304c309abfd085e"
+  },
+  {
+    "image_path": "D:/cv-detection-test-lab/data/coco_val500/images/val/000000053994.jpg",
+    "image_id": 53994,
+    "width": 481,
+    "height": 640,
+    "sha256": "0f1eb7ded7f9443a89430ccdf4375f58ec10185f76afef4f4ff23f15c856780e"
+  }
+]

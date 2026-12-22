@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="YOLO 本地推理性能与压力测试" enabled="true">
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variables" enabled="true">
+        <collectionProp name="Arguments.arguments" />
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="并发用户（默认仅 1 次调试请求）" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">${__P(loops,1)}</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">${__P(users,1)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${__P(ramp,1)}</stringProp>
+        <stringProp name="ThreadGroup.duration">${__P(duration,40)}</stringProp>
+        <stringProp name="ThreadGroup.delay">0</stringProp>
+        <stringProp name="ThreadGroup.scheduler">${__P(scheduled,false)}</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="固定 50 图及期望尺寸" enabled="true">
+          <stringProp name="filename">D:/cv-detection-test-lab/configs/jmeter/images.csv</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames" />
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">true</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <boolProp name="stopThread">false</boolProp>
+        </CSVDataSet>
+        <hashTree />
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="${__P(phase,debug)}" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="Arguments" enabled="true">
+            <collectionProp name="Arguments.arguments" />
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+          <stringProp name="HTTPSampler.port">${__P(port,8765)}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/predict</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <elementProp name="HTTPsampler.Files" elementType="HTTPFileArgs">
+            <collectionProp name="HTTPFileArgs.files">
+              <elementProp name="${image_path}" elementType="HTTPFileArg">
+                <stringProp name="File.path">${image_path}</stringProp>
+                <stringProp name="File.paramname" />
+                <stringProp name="File.mimetype">image/jpeg</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="校验 HTTP 与图像契约；提取服务端耗时" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename" />
+            <stringProp name="parameters" />
+            <stringProp name="script">import groovy.json.JsonSlurper
+def keys = ['decode_ms','gpu_lock_wait_ms','predict_call_ms','handler_ms','inference_ms','gpu_allocated_mib','gpu_reserved_mib']
+keys.each { vars.put(it, '') }
+try {
+    assert prev.getResponseCode() == '200' : 'HTTP ' + prev.getResponseCode()
+    def body = new JsonSlurper().parseText(prev.getResponseDataAsString())
+    assert body.image.width == vars.get('width').toInteger() : 'width mismatch'
+    assert body.image.height == vars.get('height').toInteger() : 'height mismatch'
+    assert body.coordinate_system == 'original_image_pixels_xyxy' : 'coordinates mismatch'
+    assert body.detections instanceof List : 'detections missing'
+    assert body.detections.every { d -&gt; d.class_id instanceof Number &amp;&amp; d.score instanceof Number &amp;&amp; d.xyxy instanceof List &amp;&amp; d.xyxy.size() == 4 } : 'detection schema mismatch'
+    def t = body.timing_ms
+    def metrics = [decode_ms:t.decode, gpu_lock_wait_ms:t.gpu_lock_wait, predict_call_ms:t.predict_call, handler_ms:t.handler_including_gpu_queue, inference_ms:body.model_speed_ms.inference, gpu_allocated_mib:body.gpu_memory.allocated_mib, gpu_reserved_mib:body.gpu_memory.reserved_mib]
+    metrics.each { k,v -&gt; assert v instanceof Number &amp;&amp; v &gt;= 0 : k + ' invalid'; vars.put(k, v.toString()) }
+} catch (Throwable e) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage(e.toString())
+}
+</stringProp>
+          </JSR223Assertion>
+          <hashTree />
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="查看结果树（仅单请求调试；压测保持禁用）" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <stringProp name="filename" />
+        </ResultCollector>
+        <hashTree />
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

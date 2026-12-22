@@ -1,0 +1,14 @@
+manifest: data/coco_val500/manifest.json
+annotations: data/coco_val500/annotations/instances_val500.json
+weights: weights/yolo11s.pt
+imgsz: 640
+inference_confidence: 0.001
+operating_confidence: 0.25
+nms_iou: 0.7
+match_iou: 0.5
+max_det: 100
+device: 0
+quantize: 32
+rect: false
+batch_size: 8
+output: reports/candidate_yolo11s

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b41">
+  <title>检测实验室 · 算法测试平台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="检测实验室首页"><span class="brand-mark">▣</span><span>检测实验室<small>DETECTION LAB</small></span></a>
+    <div class="nav-label">工作空间</div>
+    <nav aria-label="主要导航">
+      <a href="#overview" data-view="overview"><span aria-hidden="true">◫</span>工作台</a>
+      <a href="#jobs" data-view="jobs"><span aria-hidden="true">▷</span>任务中心 <b id="queue-count"></b></a>
+      <a href="#results" data-view="results"><span aria-hidden="true">▤</span>评测与模型对照</a>
+      <a href="#badcases" data-view="badcases"><span aria-hidden="true">⊞</span>错例库</a>
+      <a href="#robustness" data-view="robustness"><span aria-hidden="true">◈</span>鲁棒性测试</a>
+      <a href="#performance" data-view="performance"><span aria-hidden="true">⌁</span>性能报告</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> 本地实验工作空间<small>固定数据 · 可重复评测 · 自动回归</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>工作空间 <span class="separator">/</span> <strong id="breadcrumb">工作台</strong></span><span class="connection" id="connection">正在连接平台…</span></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><div class="eyebrow">ALGORITHM TESTING WORKSPACE</div><h1 id="page-title">工作台</h1><p id="page-description">从数据到指标，把每次测试变成可追溯的结果。</p></div><div class="heading-actions"><button class="button secondary" id="refresh-button">↻ 刷新</button><a class="button primary" href="#jobs">＋ 新建任务</a></div></div>
+      <div id="global-error" class="alert error" role="alert" hidden></div>
+      <section id="view-overview" class="view" aria-label="工作台">
+        <div class="hero"><div><span class="pill inverse">COCO val2017 · 目标检测</span><h2>目标检测评测与自动化回归</h2><p>统一评测、错例定位、回归门禁与性能测试。<br>选择任务，运行测试，查看真实实验产物。</p><a class="button white" href="#jobs">开始一次测试 <span aria-hidden="true">→</span></a></div><div class="hero-graphic" aria-hidden="true"><div class="det-box one"><span>person</span></div><div class="det-box two"><span>object</span></div><div class="scan-line"></div><span class="graphic-label">DETECT / MEASURE / VERIFY</span></div></div>
+        <div id="overview-stats" class="stats-grid"><div class="card loading">正在读取实测数据…</div></div>
+        <div class="two-columns"><section class="card"><div class="card-heading"><div><h2>模型实测对照</h2><p>固定500图 · 官方 COCOeval</p></div><a class="text-link" href="#results">查看全部 →</a></div><div id="overview-models"></div></section><section class="card"><div class="card-heading"><div><h2>质量检查</h2><p>已有报告与当前任务状态</p></div><span class="small-label">真实产物</span></div><div id="quality-list"></div></section></div>
+        <section class="card"><div class="card-heading"><div><h2>最近任务</h2><p>任务记录保存在本机，刷新后仍可追踪。</p></div><a class="text-link" href="#jobs">打开任务中心 →</a></div><div id="recent-jobs"></div></section>
+        <p class="footnote">固定COCO验证子集用于可重复评测；n/s为两个上游预训练模型的对照，指标差异不代表本项目的训练优化。</p>
+      </section>
+      <section id="view-jobs" class="view" hidden aria-label="任务中心">
+        <div class="jobs-layout"><section class="card"><div class="card-heading"><div><h2>新建测试任务</h2><p>任务按顺序运行，结果单独保存。</p></div></div>
+          <form id="job-form"><label for="job-kind">测试类型</label><select id="job-kind" name="kind"><option value="evaluation">模型评测</option><option value="robustness">鲁棒性测试</option><option value="regression">模型版本回归</option><option value="performance">推理服务性能</option><option value="tests">自动化测试</option><option value="pipeline">一键完整流程</option></select>
+            <p class="field-help" id="kind-help"></p>
+            <div data-job-field="model"><label for="job-model">模型</label><select id="job-model" name="model"><option value="n">YOLO11n · 轻量模型</option><option value="s">YOLO11s · 对照模型</option></select></div>
+            <div data-job-field="sample"><label for="job-size">数据范围</label><select id="job-size" name="sample_size"><option value="8">8图 · 快速验证</option><option value="100">100图 · 小范围评测</option><option value="500" selected>500图 · 固定完整子集</option></select></div>
+            <div data-job-field="regression" hidden><label for="baseline-run">基准记录</label><select id="baseline-run" name="baseline_run_id"></select><label for="candidate-run">候选记录</label><select id="candidate-run" name="candidate_run_id"></select><label class="checkbox"><input id="allow-weights" type="checkbox">允许模型权重不同</label><p class="field-help">相同数据与评测协议才可比较；mAP最多下降1个百分点，Recall最多下降2个百分点。</p></div>
+            <div data-job-field="performance" hidden><label for="request-count">每个并发档的计量请求数</label><input id="request-count" type="number" min="10" max="200" value="50"><div class="field-label">并发档位</div><div class="checkbox-row"><label class="checkbox"><input type="checkbox" name="concurrency" value="1" checked>1</label><label class="checkbox"><input type="checkbox" name="concurrency" value="4" checked>4</label><label class="checkbox"><input type="checkbox" name="concurrency" value="8" checked>8</label></div><p class="field-help">本机短时HTTP测试，先预热，再计量；模型调用串行，包含排队耗时。</p></div>
+            <button class="button primary full-width" type="submit" id="submit-job">加入测试队列 →</button><p id="form-error" class="error-text" role="alert" hidden></p>
+          </form>
+        </section><div><section class="card"><div class="card-heading"><div><h2>任务记录</h2><p id="job-count">正在读取…</p></div><label class="sr-only" for="job-filter">按任务状态筛选</label><select class="compact-select" id="job-filter"><option value="">全部状态</option><option value="active">排队 / 运行中</option><option value="succeeded">已完成</option><option value="failed">失败 / 中断</option><option value="cancelled">已取消</option></select></div><div id="job-list"></div></section>
+        <section class="card log-card" id="job-detail" hidden><div class="card-heading"><div><h2 id="detail-title">任务详情</h2><p id="detail-status"></p></div><button class="button danger small" id="cancel-job" hidden>取消任务</button></div><div id="job-progress" class="stage-line"></div><div id="job-error" class="alert error" hidden></div><div id="job-artifacts" class="downloads"></div><details><summary>任务参数</summary><pre id="job-params"></pre></details><div class="log-heading"><h3>运行日志</h3><label class="checkbox"><input type="checkbox" id="log-follow" checked>跟随最新日志</label></div><pre id="job-log" class="terminal" tabindex="0" aria-label="任务运行日志"></pre></section></div></div>
+      </section>
+      <section id="view-results" class="view" hidden aria-label="评测结果"><section class="card"><div class="card-heading"><div><h2>评测记录与模型对照</h2><p>每行对应一份真实评测记录，请先核对数据范围。</p></div><label class="sr-only" for="run-search">搜索评测记录</label><input type="search" id="run-search" placeholder="搜索模型或记录名称" class="search-input"></div><div id="runs-table"></div></section><section class="card" id="run-detail" hidden><div class="card-heading"><div><h2 id="run-title">评测详情</h2><p id="run-scope"></p></div><button class="button secondary small" id="run-badcases">查看此记录错例 →</button></div><div id="run-metrics" class="stats-grid mini"></div><div id="run-artifacts" class="downloads"></div><h3>按类别指标</h3><div id="per-class-table"></div><details><summary>指标协议与记录信息</summary><pre id="run-protocol"></pre></details></section><section class="card"><div class="card-heading"><div><h2>版本回归门禁</h2><p>同时检查可比性与质量阈值</p></div><a href="#jobs" class="text-link" data-new-kind="regression">新建回归 →</a></div><div id="regression-report"></div></section></section>
+      <section id="view-badcases" class="view" hidden aria-label="错例库"><section class="card"><div class="card-heading"><div><h2>定位误报与漏检</h2><p>自动归因是复查线索，需结合原图判断。</p></div><span id="bad-total" class="pill"></span></div><form class="filter-grid" id="bad-filter"><div><label for="bad-run">评测记录</label><select id="bad-run"></select></div><div><label for="bad-kind">错例类型</label><select id="bad-kind"><option value="">全部类型</option><option value="FP">FP · 误报</option><option value="FN">FN · 漏检</option></select></div><div><label for="bad-category">类别</label><select id="bad-category"><option value="">全部类别</option></select></div><div><label for="bad-hint">归因线索</label><select id="bad-hint"><option value="">全部线索</option><option value="localization_overlap">定位偏差</option><option value="class_confusion_overlap">类别混淆</option><option value="duplicate_or_competing_detection">重复 / 竞争检测</option><option value="no_annotated_overlap">无标注重叠</option><option value="no_same_class_overlap">无同类重叠</option><option value="same_class_candidate_present">存在同类候选</option></select></div><button type="submit" class="button secondary">筛选</button></form><div id="bad-list"></div><div class="pagination"><button class="button secondary small" id="bad-prev">← 上一页</button><span id="bad-page"></span><button class="button secondary small" id="bad-next">下一页 →</button></div></section><section class="card" id="bad-preview" hidden><div class="card-heading"><div><h2 id="preview-title">图像复查</h2><p id="preview-description"></p></div><button class="button secondary small" id="close-preview">收起</button></div><div id="preview-image"></div><p class="footnote">高亮框表示当前选中的错例，FP为预测框，FN为漏检真值框。</p></section></section>
+      <section id="view-robustness" class="view" hidden aria-label="鲁棒性测试"><div class="info-strip">项目基准报告；新任务结果见任务详情。同图对照：每个扰动场景都与同一组 clean 图像比较。</div><section class="card"><div class="card-heading"><div><h2>场景鲁棒性</h2><p id="robustness-scope">正在读取报告…</p></div><a href="#jobs" class="button secondary small" data-new-kind="robustness">运行鲁棒性测试 →</a></div><div id="robustness-chart" class="bar-chart"></div><div id="robustness-report"></div><div id="robustness-artifacts" class="downloads"></div><details><summary>扰动设置与数据选择</summary><pre id="robustness-settings"></pre></details></section></section>
+      <section id="view-performance" class="view" hidden aria-label="性能报告"><div class="info-strip">项目基准报告；新任务结果见任务详情。本机短测、单模型锁排队，端到端延迟包含排队与本地网络，小样本P99不代表线上容量。</div><section class="card"><div class="card-heading"><div><h2>HTTP推理服务性能</h2><p>预热不计入计量请求；成功吞吐按整段实际时长计算。</p></div><a href="#jobs" class="button secondary small" data-new-kind="performance">运行性能测试 →</a></div><div id="performance-stats" class="stats-grid mini"></div><div id="performance-chart" class="bar-chart"></div><div id="performance-report"></div><div id="performance-artifacts" class="downloads"></div><details><summary>性能测试原始汇总</summary><pre id="performance-settings"></pre></details></section><section class="card"><div class="card-heading"><div><h2>自动化测试</h2><p>测试结果来自实际JUnit报告</p></div><a href="#jobs" class="text-link" data-new-kind="tests">运行自动化测试 →</a></div><div id="tests-report"></div><div id="tests-artifacts" class="downloads"></div></section></section>
+    </main><footer>检测实验室 <span>本地算法评测与自动化回归平台</span></footer>
+  </div><div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
