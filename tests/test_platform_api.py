@@ -73,3 +73,54 @@ def test_static_ui_and_shutdown_callback(tmp_path):
         assert client.get("/static/app.js").text == "window.ready = true;"
         assert client.post("/api/shutdown").json() == {"stopping": True}
         assert calls == [True]
+
+
+def test_triage_api_scenarios_diagnose_and_validation(tmp_path):
+    reg_dir = tmp_path / "reports/regression"
+    reg_dir.mkdir(parents=True)
+    (reg_dir / "comparison.json").write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "comparable": True,
+                "passed": True,
+                "image_count": 8,
+                "metrics": [
+                    {"metric": "map", "baseline": 0.4, "candidate": 0.45, "delta": 0.05, "max_drop": 0.01, "pass": True},
+                    {"metric": "recall", "baseline": 0.5, "candidate": 0.52, "delta": 0.02, "max_drop": 0.02, "pass": True},
+                ],
+                "config_changes": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    client, _ = make_client(tmp_path)
+    with client:
+        sc = client.get("/api/triage/scenarios")
+        assert sc.status_code == 200
+        assert sc.json()["regression_runs"][0]["run_id"] == "default"
+
+        assert client.post("/api/triage/diagnose", json={"question": "   "}).status_code == 422
+        assert client.post("/api/triage/diagnose", json={"question": "test", "provider_mode": "invalid"}).status_code == 422
+
+        ok = client.post(
+            "/api/triage/diagnose",
+            json={"question": "检查主回归门禁", "run_id": "default", "provider_mode": "deterministic"},
+        )
+        assert ok.status_code == 200
+        body = ok.json()
+        assert body["verdict"] == "PASS"
+        assert body["grounding_check"]["passed"] is True
+        assert body["tool_trace"][0]["tool"] == "get_regression_summary"
+
+        traversal = client.post(
+            "/api/triage/diagnose",
+            json={"question": "检查回归", "run_id": "../../etc/passwd", "provider_mode": "deterministic"},
+        )
+        assert traversal.status_code == 200
+        assert traversal.json()["verdict"] == "INSUFFICIENT_EVIDENCE"
+        assert traversal.json()["tool_trace"][0]["ok"] is False
+
+        ev = client.get("/api/triage/eval")
+        assert ev.status_code == 200
+        assert ev.json()["summary"] is None

@@ -1,23 +1,25 @@
 # 目标检测算法评测与自动化回归平台（detection-test-lab）
 
-面向计算机视觉目标检测场景的本地一体化评测、回归门禁与性能压测平台。基于官方 YOLO11 预训练检测器，完成固定 COCO 验证子集审计、正式 COCOeval 效果评测、错例几何归因与可视化叠框、光度扰动鲁棒性对照、模型版本回归门禁、FastAPI + SQLite 本地任务调度平台、`pytest` 自动化测试套件以及 JMeter 分档并发压测。
+面向计算机视觉目标检测场景的本地一体化评测、回归门禁、AI 归因诊断与自动化测试平台。基于官方 YOLO11 预训练检测器，完成固定 COCO 验证子集审计、正式 COCOeval 效果评测、错例几何归因与可视化叠框、光度扰动鲁棒性对照、模型版本回归门禁、FastAPI + SQLite 本地任务调度平台、基于 Function Calling 的 AI 回归归因 Agent 与 16 项防幻觉评测基准、`Playwright` POM 端到端 UI 自动化测试、`pytest` 自动化测试套件以及 JMeter 分档并发压测。
 
 ## 核心能力与可视化平台
 
 双击项目根目录的 [启动算法测试平台.cmd](启动算法测试平台.cmd)（或运行 `scripts/serve_platform.py`），即可在浏览器访问 **http://127.0.0.1:8787**；关闭时双击 [停止算法测试平台.cmd](停止算法测试平台.cmd)。服务在后台运行，重复启动自动复用已有实例。
 
-平台采用 `FastAPI` + `SQLite` + 原生离线 `HTML/CSS/JS`（无 CDN 依赖），提供六个核心页面：**工作台、任务中心、评测与模型对照、错例库、鲁棒性测试、性能报告**，支持以下能力：
+平台采用 `FastAPI` + `SQLite` + 原生离线 `HTML/CSS/JS`（无 CDN 依赖），提供七个核心页面：**工作台、任务中心、评测与模型对照、错例库、鲁棒性测试、性能报告、AI 归因诊断**，支持以下能力：
 
 - **六类任务调度**：支持 `evaluation`、`robustness`、`regression`、`performance`、`tests` 与一键 `pipeline`，单 worker 串行排队，实时阶段进度与增量日志，取消任务时精准终止任务所属父子进程树，重启后自动保留历史任务记录；每次任务输出独立隔离在 `reports/platform_runs/<任务ID>`，不覆盖主基准报告。
 - **质量门禁与执行故障分离**：模型回归若发生可比的质量退化（如 8 图负例中 Recall 下降 7.32 个百分点超过预设 2 个百分点上限），平台标记门禁 `FAIL` 并继续采集后续性能与自动化测试证据，界面明确展示“门禁未通过”；若发生协议不可比或程序执行异常则立即中止。
 - **错例原图追溯**：支持按类别与错例类型筛选、分页，并按 `run_id` 与 `image_id` 校验数据哈希后返回原图，在前端通过 SVG `viewBox` 精准叠绘 FP 预测框与 FN 真值框。
-- **全套自动化验收**：144 项 `pytest` + 15 个子测试（159 项 JUnit 检查）全部通过，覆盖 6 页面与 390px 窄屏响应式布局检查。
+- **AI 回归归因与防幻觉评测**：提供 4 个白名单只读 Function Calling 工具（回归门禁、错例明细、鲁棒性扰动、JMeter 瓶颈），支持离线确定性多步规划与 OpenAI 兼容大模型无缝切换；内置路径穿越阻断、步数熔断与后置防幻觉证据核验（校验文件溯源、数值一致与结论一致），配套 16 项自动化评测基准（覆盖路由归因、错参自纠、安全拦截与幻觉捕获）。
+- **全套自动化验收**：175 项 `pytest` + 17 个子测试全部通过，包含基于 `Playwright` POM 分层的 12 项真实浏览器端到端自动化测试（覆盖 7 页面导航、SVG 错例叠框、任务提交/取消闭环、AI 归因调用链、390px 窄屏零横向溢出及失败自动留存截图与 Trace）。
 
 ## 实测报告与工程文档
 
 - [项目实测总报告](reports/project_summary.md) 与 [实测总览图](reports/project_overview.png)
 - [可视化自动化平台验收报告](reports/platform_acceptance/验收报告.md)
 - [JMeter 性能与逐级压力测试实测报告](reports/jmeter/20261103-134816/实测报告.md)
+- [AI 归因 Agent 自动化评测报告（16 项基准）](reports/triage_eval/report.md)
 - [工程难点与故障排查记录](docs/工程难点与落地记录.md) · [开源项目设计参考](docs/开源项目对标.md)
 
 | 模块 | 核心实现与实测结果 |
@@ -27,7 +29,8 @@
 | 错例分析 | 导出 YOLO11n 基准 2,399 条 FP/FN 错例明细（657 FP / 1,742 FN），按类别混淆、定位偏差、重复检测等几何线索分类归档并支持平台原图叠框复核 |
 | 鲁棒性对照 | 同 100 图构造 `clean` / 亮度（×0.6） / 噪声（`sigma=15`） / 模糊（`5×5, sigma=1.5`）确定性扰动；噪声场景下 `mAP` 较 `clean` 基线下降 7.57 个百分点 |
 | 回归门禁 | `n → s` 校验数据哈希、图像 ID 清单与指标协议一致性，显式允许权重变更；500 图与 100 图回归 `PASS`，8 图负例 Recall 下降 7.32 个百分点自动触发 `FAIL` 拦截 |
-| 自动化测试 | 144 项 `pytest` + 15 个子测试全通过，覆盖数据契约、指标导出、扰动确定性、回归门禁、HTTP 接口边界、进程树取消与 NMS 超时熔断 |
+| 自动化测试 | 175 项 `pytest` + 17 个子测试全通过：含离线契约与回归门禁单测、13 项 AI Agent 工具/防幻觉单测，以及 12 项 `Playwright` POM 真实浏览器 E2E 测试（失败自动保存截图与 Trace 包、390px 移动端零横向溢出） |
+| AI 归因与评测 | `triage_tools` + `triage_agent` + `triage_eval` 实现多步 Function Calling 归因（8 图 FAIL 自动下钻 `query_bad_cases` 定位 `person` 漏检）与后置防幻觉核验；16 项基准评测门禁全过（工具选择、Schema 合法、证据溯源与安全兜底均为 100%） |
 | 性能与压测 | 本地 `127.0.0.1:8765/predict` HTTP 推理服务；JMeter 固定 50 图 1→64 逐级并发及单并发恢复共 29,172 请求 0 失败；32 并发通过 500 ms 预设基线，64 并发 P95 达 664.70 ms（主因为单卡 GPU 锁串行排队，纯推理 P50 5.15 ms），恢复单并发 P95 降至 13.00 ms |
 
 ## 项目结构
@@ -43,11 +46,14 @@ src/detection_eval/
   regression.py              可比性协议校验、允许变更白名单与质量门禁
   service.py                 FastAPI 原始图像字节 HTTP 推理服务（含 GPU 互斥锁）
   performance.py             分位数延迟、吞吐量与分阶段耗时统计
-  platform_api.py            可视化平台后端接口（任务管理、错例图校验、产物下载）
+  platform_api.py            可视化平台后端接口（任务管理、错例图校验、AI 归因接口、产物下载）
   platform_jobs.py           SQLite 持久化任务队列、阶段调度与子进程树取消
   platform_media.py          冻结数据哈希核验与原图安全读取
-scripts/                     命令行分阶段入口、平台服务、报告生成与 JMeter 驱动
-tests/                       144 项 pytest + 15 子测试自动化回归套件
+  triage_tools.py            OpenAI 兼容 Function Calling 只读工具集与白名单安全分发器
+  triage_agent.py            多步归因 Agent 编排器（离线确定性 / OpenAI 兼容）与防幻觉证据核验
+  triage_eval.py             16 项 Agent 自动化评测基准（路由、错参自纠、安全拦截、幻觉捕获）
+scripts/                     命令行分阶段入口、平台服务、报告生成、AI 归因评测与 JMeter 驱动
+tests/                       175 项 pytest + 17 子测试（含 tests/e2e/ Playwright POM 端到端套件）
 docs/                        工程难点与故障排查记录、开源设计参考
 reports/                     关键实测汇总报告与总览图表
 ```
@@ -87,6 +93,9 @@ python scripts/evaluate_robustness.py --config configs/robustness.yaml
 python scripts/compare_runs.py reports/baseline reports/candidate_yolo11s --allow-config-change weights --output reports/regression
 python scripts/benchmark_performance.py
 python -m pytest tests -q --junitxml=reports/tests/junit.xml
+python -m pytest tests/e2e -v                     # 单独运行 12 项 Playwright POM 端到端测试
+python scripts/evaluate_triage_agent.py eval      # 运行 16 项 AI 归因 Agent 自动化评测基准
+python scripts/evaluate_triage_agent.py diagnose --run-id 20261023-165336-08d265e7f0 --question "分析回归门禁失败原因"
 python scripts/build_report.py
 ```
 

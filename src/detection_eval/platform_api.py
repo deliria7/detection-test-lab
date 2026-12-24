@@ -1,5 +1,6 @@
 """Local-only HTTP API and static UI for the detection evaluation workbench."""
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 
 from fastapi import Body, FastAPI, HTTPException, Query, Request
@@ -7,6 +8,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from detection_eval.platform_jobs import JobManager, RunRepository, artifact_path, read_json
+from detection_eval.triage_agent import TriageAgent
+from detection_eval.triage_eval import run_triage_eval
+from detection_eval.triage_tools import list_triage_runs
 
 
 def create_app(root=None, manager=None, start_worker=True):
@@ -122,6 +126,97 @@ def create_app(root=None, manager=None, start_worker=True):
     @app.get("/api/reports/{kind}")
     def report(kind: str):
         return runs.report(kind)
+
+    @app.get("/api/triage/scenarios")
+    def triage_scenarios():
+        discovered = list_triage_runs(root / "reports")
+        openai_ready = bool(os.environ.get("TRIAGE_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY"))
+        return {
+            **discovered,
+            "openai_configured": openai_ready,
+            "default_provider": "openai_compatible" if openai_ready else "deterministic",
+            "presets": [
+                {
+                    "id": "fail_8img",
+                    "label": "8图门禁FAIL深挖",
+                    "question": "分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。",
+                    "run_id": "20261023-165336-08d265e7f0",
+                    "jmeter_run_id": "20261103-134816",
+                },
+                {
+                    "id": "pass_500img",
+                    "label": "500图主回归体检",
+                    "question": "请检查 500 图主回归版本对比是否通过门禁。",
+                    "run_id": "default",
+                    "jmeter_run_id": "20261103-134816",
+                },
+                {
+                    "id": "robustness_noise",
+                    "label": "噪声鲁棒性诊断",
+                    "question": "排查亮度、噪声和模糊扰动鲁棒性报告，找出退化最严重的场景。",
+                    "run_id": "default",
+                    "jmeter_run_id": "20261103-134816",
+                },
+                {
+                    "id": "jmeter_c64",
+                    "label": "JMeter 64并发瓶颈",
+                    "question": "分析 JMeter 压测报告中的高并发延迟瓶颈与恢复表现。",
+                    "run_id": "default",
+                    "jmeter_run_id": "20261103-134816",
+                },
+            ],
+        }
+
+    @app.post("/api/triage/diagnose")
+    def triage_diagnose(params: dict = Body(...)):
+        question = params.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise HTTPException(422, "question 必须为非空字符串")
+        if len(question) > 500:
+            raise HTTPException(422, "question 长度不能超过 500 字符")
+        run_id = params.get("run_id", "default")
+        jmeter_run_id = params.get("jmeter_run_id", "20261103-134816")
+        provider_mode = params.get("provider_mode", "deterministic")
+        if not isinstance(run_id, str) or not isinstance(jmeter_run_id, str):
+            raise HTTPException(422, "run_id 与 jmeter_run_id 必须为字符串")
+        if provider_mode not in {"auto", "deterministic", "openai"}:
+            raise HTTPException(422, "provider_mode 仅支持 auto、deterministic 或 openai")
+        try:
+            agent = TriageAgent(reports_dir=root / "reports")
+            return agent.diagnose(
+                question=question.strip(),
+                run_id=run_id,
+                jmeter_run_id=jmeter_run_id,
+                provider_mode=provider_mode,
+            )
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/api/triage/eval")
+    def get_triage_eval():
+        summary = read_json(root / "reports/triage_eval/summary.json")
+        artifacts = []
+        for rel, label in (
+            ("triage_eval/summary.json", "评测汇总 JSON"),
+            ("triage_eval/report.md", "评测报告 Markdown"),
+        ):
+            if (root / "reports" / rel).is_file():
+                artifacts.append({"name": label, "url": f"/artifacts/{rel}"})
+        return {"summary": summary, "artifacts": artifacts}
+
+    @app.post("/api/triage/eval")
+    def trigger_triage_eval():
+        summary = run_triage_eval(
+            reports_dir=root / "reports",
+            output_dir=root / "reports/triage_eval",
+        )
+        return {
+            "summary": summary,
+            "artifacts": [
+                {"name": "评测汇总 JSON", "url": "/artifacts/triage_eval/summary.json"},
+                {"name": "评测报告 Markdown", "url": "/artifacts/triage_eval/report.md"},
+            ],
+        }
 
     @app.get("/artifacts/{path:path}")
     def artifact(path: str):

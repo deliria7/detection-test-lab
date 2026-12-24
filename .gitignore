@@ -38,3 +38,7 @@ reports/jmeter/*
 !reports/jmeter/20261103-134816/
 reports/jmeter/20261103-134816/*
 !reports/jmeter/20261103-134816/实测报告.md
+!reports/triage_eval/
+reports/triage_eval/*
+!reports/triage_eval/summary.json
+!reports/triage_eval/report.md

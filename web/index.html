@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#112b41">
   <title>检测实验室 · 算法测试平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112b41'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%2370d7cc' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
 </head>
@@ -20,6 +21,7 @@
       <a href="#badcases" data-view="badcases"><span aria-hidden="true">⊞</span>错例库</a>
       <a href="#robustness" data-view="robustness"><span aria-hidden="true">◈</span>鲁棒性测试</a>
       <a href="#performance" data-view="performance"><span aria-hidden="true">⌁</span>性能报告</a>
+      <a href="#triage" data-view="triage"><span aria-hidden="true">✦</span>AI 归因诊断</a>
     </nav>
     <div class="sidebar-bottom"><span class="status-dot"></span> 本地实验工作空间<small>固定数据 · 可重复评测 · 自动回归</small></div>
   </aside>
@@ -52,6 +54,35 @@
       <section id="view-badcases" class="view" hidden aria-label="错例库"><section class="card"><div class="card-heading"><div><h2>定位误报与漏检</h2><p>自动归因是复查线索，需结合原图判断。</p></div><span id="bad-total" class="pill"></span></div><form class="filter-grid" id="bad-filter"><div><label for="bad-run">评测记录</label><select id="bad-run"></select></div><div><label for="bad-kind">错例类型</label><select id="bad-kind"><option value="">全部类型</option><option value="FP">FP · 误报</option><option value="FN">FN · 漏检</option></select></div><div><label for="bad-category">类别</label><select id="bad-category"><option value="">全部类别</option></select></div><div><label for="bad-hint">归因线索</label><select id="bad-hint"><option value="">全部线索</option><option value="localization_overlap">定位偏差</option><option value="class_confusion_overlap">类别混淆</option><option value="duplicate_or_competing_detection">重复 / 竞争检测</option><option value="no_annotated_overlap">无标注重叠</option><option value="no_same_class_overlap">无同类重叠</option><option value="same_class_candidate_present">存在同类候选</option></select></div><button type="submit" class="button secondary">筛选</button></form><div id="bad-list"></div><div class="pagination"><button class="button secondary small" id="bad-prev">← 上一页</button><span id="bad-page"></span><button class="button secondary small" id="bad-next">下一页 →</button></div></section><section class="card" id="bad-preview" hidden><div class="card-heading"><div><h2 id="preview-title">图像复查</h2><p id="preview-description"></p></div><button class="button secondary small" id="close-preview">收起</button></div><div id="preview-image"></div><p class="footnote">高亮框表示当前选中的错例，FP为预测框，FN为漏检真值框。</p></section></section>
       <section id="view-robustness" class="view" hidden aria-label="鲁棒性测试"><div class="info-strip">项目基准报告；新任务结果见任务详情。同图对照：每个扰动场景都与同一组 clean 图像比较。</div><section class="card"><div class="card-heading"><div><h2>场景鲁棒性</h2><p id="robustness-scope">正在读取报告…</p></div><a href="#jobs" class="button secondary small" data-new-kind="robustness">运行鲁棒性测试 →</a></div><div id="robustness-chart" class="bar-chart"></div><div id="robustness-report"></div><div id="robustness-artifacts" class="downloads"></div><details><summary>扰动设置与数据选择</summary><pre id="robustness-settings"></pre></details></section></section>
       <section id="view-performance" class="view" hidden aria-label="性能报告"><div class="info-strip">项目基准报告；新任务结果见任务详情。本机短测、单模型锁排队，端到端延迟包含排队与本地网络，小样本P99不代表线上容量。</div><section class="card"><div class="card-heading"><div><h2>HTTP推理服务性能</h2><p>预热不计入计量请求；成功吞吐按整段实际时长计算。</p></div><a href="#jobs" class="button secondary small" data-new-kind="performance">运行性能测试 →</a></div><div id="performance-stats" class="stats-grid mini"></div><div id="performance-chart" class="bar-chart"></div><div id="performance-report"></div><div id="performance-artifacts" class="downloads"></div><details><summary>性能测试原始汇总</summary><pre id="performance-settings"></pre></details></section><section class="card"><div class="card-heading"><div><h2>自动化测试</h2><p>测试结果来自实际JUnit报告</p></div><a href="#jobs" class="text-link" data-new-kind="tests">运行自动化测试 →</a></div><div id="tests-report"></div><div id="tests-artifacts" class="downloads"></div></section></section>
+      <section id="view-triage" class="view" hidden aria-label="AI 归因诊断">
+        <div class="info-strip">基于 Function Calling 工具链与防幻觉证据核验：离线确定性模式零 API 依赖即可复现，配置 OpenAI 兼容环境变量后可无缝切换真实大模型。</div>
+        <div class="triage-layout">
+          <section class="card">
+            <div class="card-heading"><div><h2>发起 AI 归因诊断</h2><p id="triage-provider-note">多步工具调用 · 严格路径白名单 · 数值溯源核验</p></div></div>
+            <div id="triage-presets" class="preset-chips"></div>
+            <form id="triage-form">
+              <label for="triage-run-id">回归运行编号（run_id）</label>
+              <select id="triage-run-id"></select>
+              <label for="triage-jmeter-id">JMeter 压测编号</label>
+              <select id="triage-jmeter-id"></select>
+              <label for="triage-question">归因问题</label>
+              <textarea id="triage-question" rows="3" placeholder="例如：分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。">分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。</textarea>
+              <button class="button primary full-width" type="submit" id="triage-submit">运行 AI 归因诊断 →</button>
+              <p id="triage-error" class="error-text" role="alert" hidden></p>
+            </form>
+          </section>
+          <section class="card" id="triage-result-card">
+            <div class="card-heading"><div><h2>归因结论与调用链路</h2><p id="triage-meta">选择预设场景或输入问题后运行归因。</p></div><div id="triage-badges" class="badge-group"></div></div>
+            <div id="triage-output"></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-heading"><div><h2>Agent 自动化评测基准（16 项门禁）</h2><p>覆盖路由归因、错参自纠、安全拦截与防幻觉证据核验</p></div><button class="button secondary small" id="run-triage-eval" type="button">重跑 16 项评测 →</button></div>
+          <div id="triage-eval-stats" class="stats-grid mini"></div>
+          <div id="triage-eval-table"></div>
+          <div id="triage-eval-artifacts" class="downloads"></div>
+        </section>
+      </section>
     </main><footer>检测实验室 <span>本地算法评测与自动化回归平台</span></footer>
   </div><div class="toast" id="toast" role="status" hidden></div>
 </body>
