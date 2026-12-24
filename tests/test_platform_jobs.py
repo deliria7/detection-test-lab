@@ -204,7 +204,8 @@ def test_real_subprocess_cancel_kills_only_this_job_tree(tmp_path):
     pid_file = tmp_path / "child_pids.json"
     script = ("import subprocess,sys,json,time,os; "
               "child=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
-              "open(sys.argv[1],'w').write(json.dumps([os.getpid(),child.pid])); time.sleep(60)")
+              "tmp=sys.argv[1]+'.tmp'; f=open(tmp,'w'); f.write(json.dumps([os.getpid(),child.pid])); f.close(); "
+              "os.replace(tmp,sys.argv[1]); time.sleep(60)")
     class ProcessManager(JobManager):
         def commands(self, job):
             return [("tests", [sys.executable, "-u", "-c", script, str(pid_file)])]
