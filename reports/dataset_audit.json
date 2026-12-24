@@ -1,0 +1,592 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "seed": 20261023,
+  "requested_images": 500,
+  "bbox_epsilon_px": 0.05,
+  "scope": "dataset preparation only; no training, inference or model evaluation",
+  "split_policy": "Validation only. train is null; do not train on this subset, and do not claim an independent train/val split.",
+  "label_policy": "YOLO labels exclude iscrowd=1; original COCO annotations preserve crowd and area. YOLO metrics are not equivalent to COCOeval.",
+  "coco_annotations": 3699,
+  "yolo_annotations": 3649,
+  "crowd_annotations_excluded_from_yolo": 50,
+  "bbox_within_tolerance_corrected_for_yolo": 0,
+  "images_without_yolo_objects": 7,
+  "defined_category_count": 80,
+  "covered_coco_category_count": 79,
+  "covered_yolo_category_count": 79,
+  "covered_coco_category_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    67,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "covered_yolo_category_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    67,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "category_mapping": [
+    {
+      "coco_category_id": 1,
+      "yolo_class_id": 0,
+      "name": "person"
+    },
+    {
+      "coco_category_id": 2,
+      "yolo_class_id": 1,
+      "name": "bicycle"
+    },
+    {
+      "coco_category_id": 3,
+      "yolo_class_id": 2,
+      "name": "car"
+    },
+    {
+      "coco_category_id": 4,
+      "yolo_class_id": 3,
+      "name": "motorcycle"
+    },
+    {
+      "coco_category_id": 5,
+      "yolo_class_id": 4,
+      "name": "airplane"
+    },
+    {
+      "coco_category_id": 6,
+      "yolo_class_id": 5,
+      "name": "bus"
+    },
+    {
+      "coco_category_id": 7,
+      "yolo_class_id": 6,
+      "name": "train"
+    },
+    {
+      "coco_category_id": 8,
+      "yolo_class_id": 7,
+      "name": "truck"
+    },
+    {
+      "coco_category_id": 9,
+      "yolo_class_id": 8,
+      "name": "boat"
+    },
+    {
+      "coco_category_id": 10,
+      "yolo_class_id": 9,
+      "name": "traffic light"
+    },
+    {
+      "coco_category_id": 11,
+      "yolo_class_id": 10,
+      "name": "fire hydrant"
+    },
+    {
+      "coco_category_id": 13,
+      "yolo_class_id": 11,
+      "name": "stop sign"
+    },
+    {
+      "coco_category_id": 14,
+      "yolo_class_id": 12,
+      "name": "parking meter"
+    },
+    {
+      "coco_category_id": 15,
+      "yolo_class_id": 13,
+      "name": "bench"
+    },
+    {
+      "coco_category_id": 16,
+      "yolo_class_id": 14,
+      "name": "bird"
+    },
+    {
+      "coco_category_id": 17,
+      "yolo_class_id": 15,
+      "name": "cat"
+    },
+    {
+      "coco_category_id": 18,
+      "yolo_class_id": 16,
+      "name": "dog"
+    },
+    {
+      "coco_category_id": 19,
+      "yolo_class_id": 17,
+      "name": "horse"
+    },
+    {
+      "coco_category_id": 20,
+      "yolo_class_id": 18,
+      "name": "sheep"
+    },
+    {
+      "coco_category_id": 21,
+      "yolo_class_id": 19,
+      "name": "cow"
+    },
+    {
+      "coco_category_id": 22,
+      "yolo_class_id": 20,
+      "name": "elephant"
+    },
+    {
+      "coco_category_id": 23,
+      "yolo_class_id": 21,
+      "name": "bear"
+    },
+    {
+      "coco_category_id": 24,
+      "yolo_class_id": 22,
+      "name": "zebra"
+    },
+    {
+      "coco_category_id": 25,
+      "yolo_class_id": 23,
+      "name": "giraffe"
+    },
+    {
+      "coco_category_id": 27,
+      "yolo_class_id": 24,
+      "name": "backpack"
+    },
+    {
+      "coco_category_id": 28,
+      "yolo_class_id": 25,
+      "name": "umbrella"
+    },
+    {
+      "coco_category_id": 31,
+      "yolo_class_id": 26,
+      "name": "handbag"
+    },
+    {
+      "coco_category_id": 32,
+      "yolo_class_id": 27,
+      "name": "tie"
+    },
+    {
+      "coco_category_id": 33,
+      "yolo_class_id": 28,
+      "name": "suitcase"
+    },
+    {
+      "coco_category_id": 34,
+      "yolo_class_id": 29,
+      "name": "frisbee"
+    },
+    {
+      "coco_category_id": 35,
+      "yolo_class_id": 30,
+      "name": "skis"
+    },
+    {
+      "coco_category_id": 36,
+      "yolo_class_id": 31,
+      "name": "snowboard"
+    },
+    {
+      "coco_category_id": 37,
+      "yolo_class_id": 32,
+      "name": "sports ball"
+    },
+    {
+      "coco_category_id": 38,
+      "yolo_class_id": 33,
+      "name": "kite"
+    },
+    {
+      "coco_category_id": 39,
+      "yolo_class_id": 34,
+      "name": "baseball bat"
+    },
+    {
+      "coco_category_id": 40,
+      "yolo_class_id": 35,
+      "name": "baseball glove"
+    },
+    {
+      "coco_category_id": 41,
+      "yolo_class_id": 36,
+      "name": "skateboard"
+    },
+    {
+      "coco_category_id": 42,
+      "yolo_class_id": 37,
+      "name": "surfboard"
+    },
+    {
+      "coco_category_id": 43,
+      "yolo_class_id": 38,
+      "name": "tennis racket"
+    },
+    {
+      "coco_category_id": 44,
+      "yolo_class_id": 39,
+      "name": "bottle"
+    },
+    {
+      "coco_category_id": 46,
+      "yolo_class_id": 40,
+      "name": "wine glass"
+    },
+    {
+      "coco_category_id": 47,
+      "yolo_class_id": 41,
+      "name": "cup"
+    },
+    {
+      "coco_category_id": 48,
+      "yolo_class_id": 42,
+      "name": "fork"
+    },
+    {
+      "coco_category_id": 49,
+      "yolo_class_id": 43,
+      "name": "knife"
+    },
+    {
+      "coco_category_id": 50,
+      "yolo_class_id": 44,
+      "name": "spoon"
+    },
+    {
+      "coco_category_id": 51,
+      "yolo_class_id": 45,
+      "name": "bowl"
+    },
+    {
+      "coco_category_id": 52,
+      "yolo_class_id": 46,
+      "name": "banana"
+    },
+    {
+      "coco_category_id": 53,
+      "yolo_class_id": 47,
+      "name": "apple"
+    },
+    {
+      "coco_category_id": 54,
+      "yolo_class_id": 48,
+      "name": "sandwich"
+    },
+    {
+      "coco_category_id": 55,
+      "yolo_class_id": 49,
+      "name": "orange"
+    },
+    {
+      "coco_category_id": 56,
+      "yolo_class_id": 50,
+      "name": "broccoli"
+    },
+    {
+      "coco_category_id": 57,
+      "yolo_class_id": 51,
+      "name": "carrot"
+    },
+    {
+      "coco_category_id": 58,
+      "yolo_class_id": 52,
+      "name": "hot dog"
+    },
+    {
+      "coco_category_id": 59,
+      "yolo_class_id": 53,
+      "name": "pizza"
+    },
+    {
+      "coco_category_id": 60,
+      "yolo_class_id": 54,
+      "name": "donut"
+    },
+    {
+      "coco_category_id": 61,
+      "yolo_class_id": 55,
+      "name": "cake"
+    },
+    {
+      "coco_category_id": 62,
+      "yolo_class_id": 56,
+      "name": "chair"
+    },
+    {
+      "coco_category_id": 63,
+      "yolo_class_id": 57,
+      "name": "couch"
+    },
+    {
+      "coco_category_id": 64,
+      "yolo_class_id": 58,
+      "name": "potted plant"
+    },
+    {
+      "coco_category_id": 65,
+      "yolo_class_id": 59,
+      "name": "bed"
+    },
+    {
+      "coco_category_id": 67,
+      "yolo_class_id": 60,
+      "name": "dining table"
+    },
+    {
+      "coco_category_id": 70,
+      "yolo_class_id": 61,
+      "name": "toilet"
+    },
+    {
+      "coco_category_id": 72,
+      "yolo_class_id": 62,
+      "name": "tv"
+    },
+    {
+      "coco_category_id": 73,
+      "yolo_class_id": 63,
+      "name": "laptop"
+    },
+    {
+      "coco_category_id": 74,
+      "yolo_class_id": 64,
+      "name": "mouse"
+    },
+    {
+      "coco_category_id": 75,
+      "yolo_class_id": 65,
+      "name": "remote"
+    },
+    {
+      "coco_category_id": 76,
+      "yolo_class_id": 66,
+      "name": "keyboard"
+    },
+    {
+      "coco_category_id": 77,
+      "yolo_class_id": 67,
+      "name": "cell phone"
+    },
+    {
+      "coco_category_id": 78,
+      "yolo_class_id": 68,
+      "name": "microwave"
+    },
+    {
+      "coco_category_id": 79,
+      "yolo_class_id": 69,
+      "name": "oven"
+    },
+    {
+      "coco_category_id": 80,
+      "yolo_class_id": 70,
+      "name": "toaster"
+    },
+    {
+      "coco_category_id": 81,
+      "yolo_class_id": 71,
+      "name": "sink"
+    },
+    {
+      "coco_category_id": 82,
+      "yolo_class_id": 72,
+      "name": "refrigerator"
+    },
+    {
+      "coco_category_id": 84,
+      "yolo_class_id": 73,
+      "name": "book"
+    },
+    {
+      "coco_category_id": 85,
+      "yolo_class_id": 74,
+      "name": "clock"
+    },
+    {
+      "coco_category_id": 86,
+      "yolo_class_id": 75,
+      "name": "vase"
+    },
+    {
+      "coco_category_id": 87,
+      "yolo_class_id": 76,
+      "name": "scissors"
+    },
+    {
+      "coco_category_id": 88,
+      "yolo_class_id": 77,
+      "name": "teddy bear"
+    },
+    {
+      "coco_category_id": 89,
+      "yolo_class_id": 78,
+      "name": "hair drier"
+    },
+    {
+      "coco_category_id": 90,
+      "yolo_class_id": 79,
+      "name": "toothbrush"
+    }
+  ],
+  "tolerance_correction_examples": [],
+  "validated_image_count": 500,
+  "validated_label_file_count": 500,
+  "unique_image_ids": 500,
+  "invalid_bbox_count": 0,
+  "unknown_image_or_category_reference_count": 0,
+  "duplicate_image_or_annotation_count": 0,
+  "reused_existing_images": 500,
+  "repaired_corrupt_existing_images": 0
+}

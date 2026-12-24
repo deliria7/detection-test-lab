@@ -1,5 +1,7 @@
 # 目标检测算法评测与自动化回归平台（detection-test-lab）
 
+[![CI Quality Gate & Docker Smoke](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml)
+
 面向计算机视觉目标检测场景的本地一体化评测、回归门禁、AI 归因诊断与自动化测试平台。基于官方 YOLO11 预训练检测器，完成固定 COCO 验证子集审计、正式 COCOeval 效果评测、错例几何归因与可视化叠框、光度扰动鲁棒性对照、模型版本回归门禁、FastAPI + SQLite 本地任务调度平台、基于 Function Calling 的 AI 回归归因 Agent 与 16 项防幻觉评测基准、`Playwright` POM 端到端 UI 自动化测试、`pytest` 自动化测试套件以及 JMeter 分档并发压测。
 
 ## 核心能力与可视化平台
@@ -31,6 +33,7 @@
 | 回归门禁 | `n → s` 校验数据哈希、图像 ID 清单与指标协议一致性，显式允许权重变更；500 图与 100 图回归 `PASS`，8 图负例 Recall 下降 7.32 个百分点自动触发 `FAIL` 拦截 |
 | 自动化测试 | 175 项 `pytest` + 17 个子测试全通过：含离线契约与回归门禁单测、13 项 AI Agent 工具/防幻觉单测，以及 12 项 `Playwright` POM 真实浏览器 E2E 测试（失败自动保存截图与 Trace 包、390px 移动端零横向溢出） |
 | AI 归因与评测 | `triage_tools` + `triage_agent` + `triage_eval` 实现多步 Function Calling 归因（8 图 FAIL 自动下钻 `query_bad_cases` 定位 `person` 漏检）与后置防幻觉核验；16 项基准评测门禁全过（工具选择、Schema 合法、证据溯源与安全兜底均为 100%） |
+| 持续集成与交付 | 内置 `Dockerfile`（非 root 用户 + `HEALTHCHECK`）与 `docker-compose.yml` 一键部署；配置 `.github/workflows/ci.yml` 三段流水线（离线单测与 16 项 Agent 评测门禁、12 项 Playwright 浏览器 E2E、真实 Docker 镜像构建与容器接口冒烟） |
 | 性能与压测 | 本地 `127.0.0.1:8765/predict` HTTP 推理服务；JMeter 固定 50 图 1→64 逐级并发及单并发恢复共 29,172 请求 0 失败；32 并发通过 500 ms 预设基线，64 并发 P95 达 664.70 ms（主因为单卡 GPU 锁串行排队，纯推理 P50 5.15 ms），恢复单并发 P95 降至 13.00 ms |
 
 ## 项目结构
@@ -54,6 +57,8 @@ src/detection_eval/
   triage_eval.py             16 项 Agent 自动化评测基准（路由、错参自纠、安全拦截、幻觉捕获）
 scripts/                     命令行分阶段入口、平台服务、报告生成、AI 归因评测与 JMeter 驱动
 tests/                       175 项 pytest + 17 子测试（含 tests/e2e/ Playwright POM 端到端套件）
+.github/workflows/ci.yml     GitHub Actions 持续测试与 Docker 容器冒烟流水线
+Dockerfile / docker-compose  非 root 容器镜像与一键编排部署配置
 docs/                        工程难点与故障排查记录、开源设计参考
 reports/                     关键实测汇总报告与总览图表
 ```
@@ -113,6 +118,27 @@ JMeter 压测入口（便携安装 Apache JMeter 5.6.3 后可直接运行，自�
 - `JMeter_1_GUI.cmd`：打开 JMeter GUI 调试单次请求；
 - `JMeter_2_smoke.cmd`：执行单请求冒烟与 JSON 响应契约校验；
 - `JMeter_3_load.cmd`：执行 1 / 4 / 8 / 16 / 32 / 64 逐级并发及单用户恢复压测并汇总稳态报告与进程树资源指标。
+
+### 4. Docker 容器化部署与 GitHub Actions CI
+
+使用 Docker Compose 一键构建并启动可视化工作台（支持 Linux / Windows / macOS，任务数据库持久化至命名卷 `platform_state`）：
+
+```bash
+docker compose up --build -d
+# 访问 http://127.0.0.1:8787  |  健康检查 http://127.0.0.1:8787/api/health
+```
+
+或使用原生 Docker 命令构建运行：
+
+```bash
+docker build -t detection-test-lab .
+docker run -d --name detection-test-lab -p 127.0.0.1:8787:8787 detection-test-lab
+```
+
+每次 `push` 或 `pull_request` 至 `main` 分支，GitHub Actions（[ci.yml](.github/workflows/ci.yml)）自动触发三项检查：
+1. **`unit-and-agent-eval`**：在 Ubuntu Runner 运行全部离线单元测试、API 契约、回归门禁与 16 项 AI Agent 评测基准，上传 JUnit 与评测报告；
+2. **`playwright-e2e`**：安装无头 Chromium 运行 12 项 Playwright POM 浏览器端到端用例，失败时自动归档页面截图与 Trace 诊断包；
+3. **`docker-build-smoke`**：真实构建 `Dockerfile`、拉起容器并验证 `/api/health`、`/api/overview` 与 `/api/triage/diagnose` 端到端接口连通性。
 
 ## 关键评测约定
 

@@ -1,0 +1,93 @@
+{
+  "status": "FAIL",
+  "comparable": true,
+  "passed": false,
+  "errors": [],
+  "metrics": [
+    {
+      "metric": "map",
+      "baseline": 0.6111410837448911,
+      "candidate": 0.6173093528914093,
+      "delta": 0.006168269146518246,
+      "max_drop": 0.01,
+      "pass": true
+    },
+    {
+      "metric": "recall",
+      "baseline": 0.5853658536585366,
+      "candidate": 0.5121951219512195,
+      "delta": -0.07317073170731703,
+      "max_drop": 0.02,
+      "pass": false
+    }
+  ],
+  "config_changes": [
+    {
+      "key": "weights",
+      "baseline": "weights/yolo11n.pt",
+      "candidate": "weights/yolo11s.pt",
+      "allowed": true
+    },
+    {
+      "key": "provenance.weights_sha256",
+      "baseline": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "candidate": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "allowed": true
+    }
+  ],
+  "image_count": 8,
+  "changed_image_count": 8,
+  "image_differences": [
+    {
+      "image_id": 1353,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 3156,
+      "baseline_predictions": 84,
+      "candidate_predictions": 51,
+      "changed": true
+    },
+    {
+      "image_id": 7511,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 7784,
+      "baseline_predictions": 7,
+      "candidate_predictions": 4,
+      "changed": true
+    },
+    {
+      "image_id": 10995,
+      "baseline_predictions": 12,
+      "candidate_predictions": 9,
+      "changed": true
+    },
+    {
+      "image_id": 12748,
+      "baseline_predictions": 68,
+      "candidate_predictions": 35,
+      "changed": true
+    },
+    {
+      "image_id": 13774,
+      "baseline_predictions": 31,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 14226,
+      "baseline_predictions": 87,
+      "candidate_predictions": 62,
+      "changed": true
+    }
+  ],
+  "baseline": "D:\\cv-detection-test-lab\\reports\\platform_runs\\20261023-165336-08d265e7f0\\evaluation_n\\smoke_8",
+  "candidate": "D:\\cv-detection-test-lab\\reports\\platform_runs\\20261023-165336-08d265e7f0\\evaluation_s\\smoke_8",
+  "interpretation": "Comparison of the explicitly recorded model/config changes."
+}

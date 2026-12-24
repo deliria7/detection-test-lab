@@ -1,0 +1,3045 @@
+{
+  "status": "PASS",
+  "comparable": true,
+  "passed": true,
+  "errors": [],
+  "metrics": [
+    {
+      "metric": "map",
+      "baseline": 0.42037360164473625,
+      "candidate": 0.49734790464172646,
+      "delta": 0.07697430299699021,
+      "max_drop": 0.01,
+      "pass": true
+    },
+    {
+      "metric": "recall",
+      "baseline": 0.5226089339545081,
+      "candidate": 0.615511098931214,
+      "delta": 0.09290216497670589,
+      "max_drop": 0.02,
+      "pass": true
+    }
+  ],
+  "config_changes": [
+    {
+      "key": "weights",
+      "baseline": "weights/yolo11n.pt",
+      "candidate": "weights/yolo11s.pt",
+      "allowed": true
+    },
+    {
+      "key": "provenance.weights_sha256",
+      "baseline": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "candidate": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "allowed": true
+    }
+  ],
+  "image_count": 500,
+  "changed_image_count": 500,
+  "image_differences": [
+    {
+      "image_id": 1353,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 3156,
+      "baseline_predictions": 84,
+      "candidate_predictions": 51,
+      "changed": true
+    },
+    {
+      "image_id": 7511,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 7784,
+      "baseline_predictions": 7,
+      "candidate_predictions": 4,
+      "changed": true
+    },
+    {
+      "image_id": 10995,
+      "baseline_predictions": 12,
+      "candidate_predictions": 9,
+      "changed": true
+    },
+    {
+      "image_id": 12748,
+      "baseline_predictions": 68,
+      "candidate_predictions": 35,
+      "changed": true
+    },
+    {
+      "image_id": 13774,
+      "baseline_predictions": 31,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 14226,
+      "baseline_predictions": 87,
+      "candidate_predictions": 62,
+      "changed": true
+    },
+    {
+      "image_id": 16451,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 17182,
+      "baseline_predictions": 89,
+      "candidate_predictions": 48,
+      "changed": true
+    },
+    {
+      "image_id": 17714,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 18193,
+      "baseline_predictions": 100,
+      "candidate_predictions": 52,
+      "changed": true
+    },
+    {
+      "image_id": 18380,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 18833,
+      "baseline_predictions": 19,
+      "candidate_predictions": 20,
+      "changed": true
+    },
+    {
+      "image_id": 19432,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 21879,
+      "baseline_predictions": 60,
+      "candidate_predictions": 73,
+      "changed": true
+    },
+    {
+      "image_id": 22479,
+      "baseline_predictions": 100,
+      "candidate_predictions": 84,
+      "changed": true
+    },
+    {
+      "image_id": 23023,
+      "baseline_predictions": 32,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 23937,
+      "baseline_predictions": 94,
+      "candidate_predictions": 60,
+      "changed": true
+    },
+    {
+      "image_id": 24027,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 25593,
+      "baseline_predictions": 24,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 26941,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 27186,
+      "baseline_predictions": 29,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 28449,
+      "baseline_predictions": 71,
+      "candidate_predictions": 44,
+      "changed": true
+    },
+    {
+      "image_id": 29393,
+      "baseline_predictions": 57,
+      "candidate_predictions": 36,
+      "changed": true
+    },
+    {
+      "image_id": 32038,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 32570,
+      "baseline_predictions": 14,
+      "candidate_predictions": 14,
+      "changed": true
+    },
+    {
+      "image_id": 32735,
+      "baseline_predictions": 75,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 33759,
+      "baseline_predictions": 63,
+      "candidate_predictions": 54,
+      "changed": true
+    },
+    {
+      "image_id": 35062,
+      "baseline_predictions": 53,
+      "candidate_predictions": 40,
+      "changed": true
+    },
+    {
+      "image_id": 35326,
+      "baseline_predictions": 100,
+      "candidate_predictions": 81,
+      "changed": true
+    },
+    {
+      "image_id": 36539,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 37751,
+      "baseline_predictions": 41,
+      "candidate_predictions": 31,
+      "changed": true
+    },
+    {
+      "image_id": 38829,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 39484,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 39951,
+      "baseline_predictions": 31,
+      "candidate_predictions": 11,
+      "changed": true
+    },
+    {
+      "image_id": 41635,
+      "baseline_predictions": 100,
+      "candidate_predictions": 66,
+      "changed": true
+    },
+    {
+      "image_id": 42528,
+      "baseline_predictions": 50,
+      "candidate_predictions": 39,
+      "changed": true
+    },
+    {
+      "image_id": 42563,
+      "baseline_predictions": 66,
+      "candidate_predictions": 45,
+      "changed": true
+    },
+    {
+      "image_id": 42889,
+      "baseline_predictions": 44,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 43581,
+      "baseline_predictions": 100,
+      "candidate_predictions": 72,
+      "changed": true
+    },
+    {
+      "image_id": 44068,
+      "baseline_predictions": 36,
+      "candidate_predictions": 27,
+      "changed": true
+    },
+    {
+      "image_id": 44652,
+      "baseline_predictions": 8,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 47571,
+      "baseline_predictions": 54,
+      "candidate_predictions": 37,
+      "changed": true
+    },
+    {
+      "image_id": 49060,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 49091,
+      "baseline_predictions": 100,
+      "candidate_predictions": 67,
+      "changed": true
+    },
+    {
+      "image_id": 50380,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 50896,
+      "baseline_predictions": 69,
+      "candidate_predictions": 54,
+      "changed": true
+    },
+    {
+      "image_id": 52007,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 53994,
+      "baseline_predictions": 52,
+      "candidate_predictions": 67,
+      "changed": true
+    },
+    {
+      "image_id": 55150,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 57597,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 57725,
+      "baseline_predictions": 55,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 61584,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 62554,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 67213,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 67406,
+      "baseline_predictions": 53,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 68933,
+      "baseline_predictions": 29,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 69138,
+      "baseline_predictions": 45,
+      "candidate_predictions": 41,
+      "changed": true
+    },
+    {
+      "image_id": 70048,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 70774,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 71226,
+      "baseline_predictions": 100,
+      "candidate_predictions": 75,
+      "changed": true
+    },
+    {
+      "image_id": 73326,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 74092,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 74200,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 76211,
+      "baseline_predictions": 37,
+      "candidate_predictions": 34,
+      "changed": true
+    },
+    {
+      "image_id": 79969,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 80413,
+      "baseline_predictions": 50,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 80932,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 81061,
+      "baseline_predictions": 29,
+      "candidate_predictions": 8,
+      "changed": true
+    },
+    {
+      "image_id": 82696,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 83113,
+      "baseline_predictions": 70,
+      "candidate_predictions": 34,
+      "changed": true
+    },
+    {
+      "image_id": 84650,
+      "baseline_predictions": 89,
+      "candidate_predictions": 43,
+      "changed": true
+    },
+    {
+      "image_id": 88485,
+      "baseline_predictions": 18,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 90208,
+      "baseline_predictions": 85,
+      "candidate_predictions": 30,
+      "changed": true
+    },
+    {
+      "image_id": 90956,
+      "baseline_predictions": 36,
+      "candidate_predictions": 23,
+      "changed": true
+    },
+    {
+      "image_id": 91615,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 92091,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 92124,
+      "baseline_predictions": 41,
+      "candidate_predictions": 21,
+      "changed": true
+    },
+    {
+      "image_id": 93437,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 96549,
+      "baseline_predictions": 69,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 98853,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 99114,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 99182,
+      "baseline_predictions": 100,
+      "candidate_predictions": 74,
+      "changed": true
+    },
+    {
+      "image_id": 101022,
+      "baseline_predictions": 15,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 101884,
+      "baseline_predictions": 68,
+      "candidate_predictions": 61,
+      "changed": true
+    },
+    {
+      "image_id": 108503,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 109827,
+      "baseline_predictions": 19,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 109900,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 110999,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 112378,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 115118,
+      "baseline_predictions": 29,
+      "candidate_predictions": 21,
+      "changed": true
+    },
+    {
+      "image_id": 115946,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 116068,
+      "baseline_predictions": 49,
+      "candidate_predictions": 30,
+      "changed": true
+    },
+    {
+      "image_id": 117197,
+      "baseline_predictions": 89,
+      "candidate_predictions": 52,
+      "changed": true
+    },
+    {
+      "image_id": 117645,
+      "baseline_predictions": 48,
+      "candidate_predictions": 26,
+      "changed": true
+    },
+    {
+      "image_id": 119233,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 119445,
+      "baseline_predictions": 100,
+      "candidate_predictions": 90,
+      "changed": true
+    },
+    {
+      "image_id": 125778,
+      "baseline_predictions": 100,
+      "candidate_predictions": 99,
+      "changed": true
+    },
+    {
+      "image_id": 128112,
+      "baseline_predictions": 52,
+      "candidate_predictions": 32,
+      "changed": true
+    },
+    {
+      "image_id": 128372,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 129812,
+      "baseline_predictions": 44,
+      "candidate_predictions": 32,
+      "changed": true
+    },
+    {
+      "image_id": 130826,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 131386,
+      "baseline_predictions": 74,
+      "candidate_predictions": 49,
+      "changed": true
+    },
+    {
+      "image_id": 132375,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 132408,
+      "baseline_predictions": 86,
+      "candidate_predictions": 63,
+      "changed": true
+    },
+    {
+      "image_id": 132544,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 136466,
+      "baseline_predictions": 45,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 137246,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 137294,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 138979,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 139871,
+      "baseline_predictions": 74,
+      "candidate_predictions": 83,
+      "changed": true
+    },
+    {
+      "image_id": 142790,
+      "baseline_predictions": 74,
+      "candidate_predictions": 43,
+      "changed": true
+    },
+    {
+      "image_id": 143572,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 143998,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 144798,
+      "baseline_predictions": 100,
+      "candidate_predictions": 58,
+      "changed": true
+    },
+    {
+      "image_id": 147498,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 148508,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 150417,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 151516,
+      "baseline_predictions": 15,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 151962,
+      "baseline_predictions": 20,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 153510,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 153669,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 154000,
+      "baseline_predictions": 57,
+      "candidate_predictions": 46,
+      "changed": true
+    },
+    {
+      "image_id": 154087,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 154213,
+      "baseline_predictions": 21,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 155145,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 155571,
+      "baseline_predictions": 1,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 156071,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 156372,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 157124,
+      "baseline_predictions": 100,
+      "candidate_predictions": 72,
+      "changed": true
+    },
+    {
+      "image_id": 158227,
+      "baseline_predictions": 48,
+      "candidate_predictions": 40,
+      "changed": true
+    },
+    {
+      "image_id": 158744,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 159112,
+      "baseline_predictions": 36,
+      "candidate_predictions": 46,
+      "changed": true
+    },
+    {
+      "image_id": 163951,
+      "baseline_predictions": 43,
+      "candidate_predictions": 29,
+      "changed": true
+    },
+    {
+      "image_id": 164363,
+      "baseline_predictions": 14,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 165039,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 167240,
+      "baseline_predictions": 13,
+      "candidate_predictions": 11,
+      "changed": true
+    },
+    {
+      "image_id": 170670,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 171298,
+      "baseline_predictions": 100,
+      "candidate_predictions": 36,
+      "changed": true
+    },
+    {
+      "image_id": 171788,
+      "baseline_predictions": 15,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 172595,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 172877,
+      "baseline_predictions": 100,
+      "candidate_predictions": 79,
+      "changed": true
+    },
+    {
+      "image_id": 172935,
+      "baseline_predictions": 58,
+      "candidate_predictions": 49,
+      "changed": true
+    },
+    {
+      "image_id": 173371,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 173830,
+      "baseline_predictions": 79,
+      "candidate_predictions": 57,
+      "changed": true
+    },
+    {
+      "image_id": 176799,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 177714,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 177935,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 179392,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 179653,
+      "baseline_predictions": 19,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 180188,
+      "baseline_predictions": 31,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 181816,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 182162,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 182923,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 183127,
+      "baseline_predictions": 14,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 183675,
+      "baseline_predictions": 17,
+      "candidate_predictions": 8,
+      "changed": true
+    },
+    {
+      "image_id": 186873,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 187271,
+      "baseline_predictions": 9,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 188439,
+      "baseline_predictions": 56,
+      "candidate_predictions": 53,
+      "changed": true
+    },
+    {
+      "image_id": 189213,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 189310,
+      "baseline_predictions": 75,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 189820,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 190236,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 190756,
+      "baseline_predictions": 6,
+      "candidate_predictions": 5,
+      "changed": true
+    },
+    {
+      "image_id": 201072,
+      "baseline_predictions": 100,
+      "candidate_predictions": 65,
+      "changed": true
+    },
+    {
+      "image_id": 201418,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 201676,
+      "baseline_predictions": 78,
+      "candidate_predictions": 27,
+      "changed": true
+    },
+    {
+      "image_id": 203488,
+      "baseline_predictions": 100,
+      "candidate_predictions": 71,
+      "changed": true
+    },
+    {
+      "image_id": 203629,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 205542,
+      "baseline_predictions": 20,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 207306,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 207538,
+      "baseline_predictions": 13,
+      "candidate_predictions": 9,
+      "changed": true
+    },
+    {
+      "image_id": 207585,
+      "baseline_predictions": 35,
+      "candidate_predictions": 34,
+      "changed": true
+    },
+    {
+      "image_id": 207728,
+      "baseline_predictions": 11,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 209972,
+      "baseline_predictions": 8,
+      "candidate_predictions": 13,
+      "changed": true
+    },
+    {
+      "image_id": 211674,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 211825,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 212226,
+      "baseline_predictions": 64,
+      "candidate_predictions": 31,
+      "changed": true
+    },
+    {
+      "image_id": 213593,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 214200,
+      "baseline_predictions": 35,
+      "candidate_predictions": 44,
+      "changed": true
+    },
+    {
+      "image_id": 216419,
+      "baseline_predictions": 18,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 216497,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 216636,
+      "baseline_predictions": 72,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 217219,
+      "baseline_predictions": 19,
+      "candidate_predictions": 33,
+      "changed": true
+    },
+    {
+      "image_id": 217614,
+      "baseline_predictions": 30,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 221155,
+      "baseline_predictions": 100,
+      "candidate_predictions": 92,
+      "changed": true
+    },
+    {
+      "image_id": 221291,
+      "baseline_predictions": 32,
+      "candidate_predictions": 20,
+      "changed": true
+    },
+    {
+      "image_id": 222299,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 222458,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 223188,
+      "baseline_predictions": 31,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 225946,
+      "baseline_predictions": 41,
+      "candidate_predictions": 49,
+      "changed": true
+    },
+    {
+      "image_id": 226111,
+      "baseline_predictions": 24,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 226154,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 226883,
+      "baseline_predictions": 47,
+      "candidate_predictions": 8,
+      "changed": true
+    },
+    {
+      "image_id": 227765,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 229858,
+      "baseline_predictions": 11,
+      "candidate_predictions": 3,
+      "changed": true
+    },
+    {
+      "image_id": 230819,
+      "baseline_predictions": 27,
+      "candidate_predictions": 14,
+      "changed": true
+    },
+    {
+      "image_id": 232538,
+      "baseline_predictions": 74,
+      "candidate_predictions": 66,
+      "changed": true
+    },
+    {
+      "image_id": 235778,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 235784,
+      "baseline_predictions": 80,
+      "candidate_predictions": 69,
+      "changed": true
+    },
+    {
+      "image_id": 235836,
+      "baseline_predictions": 100,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 236784,
+      "baseline_predictions": 49,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 236914,
+      "baseline_predictions": 100,
+      "candidate_predictions": 72,
+      "changed": true
+    },
+    {
+      "image_id": 238039,
+      "baseline_predictions": 14,
+      "candidate_predictions": 7,
+      "changed": true
+    },
+    {
+      "image_id": 239041,
+      "baseline_predictions": 99,
+      "candidate_predictions": 97,
+      "changed": true
+    },
+    {
+      "image_id": 239843,
+      "baseline_predictions": 9,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 240023,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 240250,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 240754,
+      "baseline_predictions": 21,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 242946,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 244181,
+      "baseline_predictions": 47,
+      "candidate_predictions": 45,
+      "changed": true
+    },
+    {
+      "image_id": 244496,
+      "baseline_predictions": 68,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 244833,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 245173,
+      "baseline_predictions": 53,
+      "candidate_predictions": 52,
+      "changed": true
+    },
+    {
+      "image_id": 247806,
+      "baseline_predictions": 7,
+      "candidate_predictions": 5,
+      "changed": true
+    },
+    {
+      "image_id": 248284,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 249129,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 251572,
+      "baseline_predictions": 49,
+      "candidate_predictions": 47,
+      "changed": true
+    },
+    {
+      "image_id": 252216,
+      "baseline_predictions": 2,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 252219,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 252332,
+      "baseline_predictions": 1,
+      "candidate_predictions": 1,
+      "changed": true
+    },
+    {
+      "image_id": 253695,
+      "baseline_predictions": 13,
+      "candidate_predictions": 5,
+      "changed": true
+    },
+    {
+      "image_id": 255536,
+      "baseline_predictions": 100,
+      "candidate_predictions": 70,
+      "changed": true
+    },
+    {
+      "image_id": 256195,
+      "baseline_predictions": 48,
+      "candidate_predictions": 29,
+      "changed": true
+    },
+    {
+      "image_id": 257370,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 257865,
+      "baseline_predictions": 19,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 259640,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 259830,
+      "baseline_predictions": 100,
+      "candidate_predictions": 77,
+      "changed": true
+    },
+    {
+      "image_id": 260105,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 260470,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 261061,
+      "baseline_predictions": 100,
+      "candidate_predictions": 76,
+      "changed": true
+    },
+    {
+      "image_id": 261097,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 263679,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 265108,
+      "baseline_predictions": 48,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 266768,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 266892,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 269866,
+      "baseline_predictions": 51,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 270122,
+      "baseline_predictions": 52,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 270677,
+      "baseline_predictions": 22,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 272049,
+      "baseline_predictions": 100,
+      "candidate_predictions": 65,
+      "changed": true
+    },
+    {
+      "image_id": 273198,
+      "baseline_predictions": 66,
+      "candidate_predictions": 43,
+      "changed": true
+    },
+    {
+      "image_id": 274460,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 276055,
+      "baseline_predictions": 99,
+      "candidate_predictions": 79,
+      "changed": true
+    },
+    {
+      "image_id": 276285,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 276720,
+      "baseline_predictions": 80,
+      "candidate_predictions": 47,
+      "changed": true
+    },
+    {
+      "image_id": 281409,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 281414,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 281447,
+      "baseline_predictions": 100,
+      "candidate_predictions": 59,
+      "changed": true
+    },
+    {
+      "image_id": 281693,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 282046,
+      "baseline_predictions": 14,
+      "candidate_predictions": 34,
+      "changed": true
+    },
+    {
+      "image_id": 283412,
+      "baseline_predictions": 31,
+      "candidate_predictions": 21,
+      "changed": true
+    },
+    {
+      "image_id": 284764,
+      "baseline_predictions": 100,
+      "candidate_predictions": 74,
+      "changed": true
+    },
+    {
+      "image_id": 284991,
+      "baseline_predictions": 97,
+      "candidate_predictions": 67,
+      "changed": true
+    },
+    {
+      "image_id": 286422,
+      "baseline_predictions": 84,
+      "candidate_predictions": 59,
+      "changed": true
+    },
+    {
+      "image_id": 286849,
+      "baseline_predictions": 42,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 287291,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 287347,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 287527,
+      "baseline_predictions": 51,
+      "candidate_predictions": 64,
+      "changed": true
+    },
+    {
+      "image_id": 288430,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 288584,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 289393,
+      "baseline_predictions": 58,
+      "candidate_predictions": 43,
+      "changed": true
+    },
+    {
+      "image_id": 291619,
+      "baseline_predictions": 22,
+      "candidate_predictions": 13,
+      "changed": true
+    },
+    {
+      "image_id": 291791,
+      "baseline_predictions": 80,
+      "candidate_predictions": 85,
+      "changed": true
+    },
+    {
+      "image_id": 292236,
+      "baseline_predictions": 100,
+      "candidate_predictions": 83,
+      "changed": true
+    },
+    {
+      "image_id": 292330,
+      "baseline_predictions": 18,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 293474,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 294783,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 295316,
+      "baseline_predictions": 100,
+      "candidate_predictions": 60,
+      "changed": true
+    },
+    {
+      "image_id": 295478,
+      "baseline_predictions": 24,
+      "candidate_predictions": 16,
+      "changed": true
+    },
+    {
+      "image_id": 297578,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 297698,
+      "baseline_predictions": 76,
+      "candidate_predictions": 58,
+      "changed": true
+    },
+    {
+      "image_id": 298697,
+      "baseline_predictions": 100,
+      "candidate_predictions": 67,
+      "changed": true
+    },
+    {
+      "image_id": 298738,
+      "baseline_predictions": 8,
+      "candidate_predictions": 11,
+      "changed": true
+    },
+    {
+      "image_id": 298904,
+      "baseline_predictions": 52,
+      "candidate_predictions": 31,
+      "changed": true
+    },
+    {
+      "image_id": 302452,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 302760,
+      "baseline_predictions": 61,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 302882,
+      "baseline_predictions": 45,
+      "candidate_predictions": 24,
+      "changed": true
+    },
+    {
+      "image_id": 304291,
+      "baseline_predictions": 37,
+      "candidate_predictions": 1,
+      "changed": true
+    },
+    {
+      "image_id": 304812,
+      "baseline_predictions": 63,
+      "candidate_predictions": 53,
+      "changed": true
+    },
+    {
+      "image_id": 308466,
+      "baseline_predictions": 16,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 309467,
+      "baseline_predictions": 100,
+      "candidate_predictions": 73,
+      "changed": true
+    },
+    {
+      "image_id": 309655,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 310980,
+      "baseline_predictions": 55,
+      "candidate_predictions": 21,
+      "changed": true
+    },
+    {
+      "image_id": 311190,
+      "baseline_predictions": 77,
+      "candidate_predictions": 48,
+      "changed": true
+    },
+    {
+      "image_id": 311303,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 318114,
+      "baseline_predictions": 36,
+      "candidate_predictions": 28,
+      "changed": true
+    },
+    {
+      "image_id": 320664,
+      "baseline_predictions": 100,
+      "candidate_predictions": 48,
+      "changed": true
+    },
+    {
+      "image_id": 322829,
+      "baseline_predictions": 90,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 326542,
+      "baseline_predictions": 76,
+      "candidate_predictions": 66,
+      "changed": true
+    },
+    {
+      "image_id": 327306,
+      "baseline_predictions": 27,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 328286,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 329080,
+      "baseline_predictions": 100,
+      "candidate_predictions": 74,
+      "changed": true
+    },
+    {
+      "image_id": 331280,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 334483,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 334719,
+      "baseline_predictions": 67,
+      "candidate_predictions": 88,
+      "changed": true
+    },
+    {
+      "image_id": 335427,
+      "baseline_predictions": 100,
+      "candidate_predictions": 87,
+      "changed": true
+    },
+    {
+      "image_id": 335450,
+      "baseline_predictions": 18,
+      "candidate_predictions": 11,
+      "changed": true
+    },
+    {
+      "image_id": 336265,
+      "baseline_predictions": 18,
+      "candidate_predictions": 9,
+      "changed": true
+    },
+    {
+      "image_id": 336658,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 338191,
+      "baseline_predictions": 35,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 338625,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 342006,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 342295,
+      "baseline_predictions": 82,
+      "candidate_predictions": 61,
+      "changed": true
+    },
+    {
+      "image_id": 344059,
+      "baseline_predictions": 16,
+      "candidate_predictions": 7,
+      "changed": true
+    },
+    {
+      "image_id": 344611,
+      "baseline_predictions": 43,
+      "candidate_predictions": 45,
+      "changed": true
+    },
+    {
+      "image_id": 344795,
+      "baseline_predictions": 42,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 345252,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 346905,
+      "baseline_predictions": 25,
+      "candidate_predictions": 23,
+      "changed": true
+    },
+    {
+      "image_id": 347163,
+      "baseline_predictions": 31,
+      "candidate_predictions": 15,
+      "changed": true
+    },
+    {
+      "image_id": 347265,
+      "baseline_predictions": 72,
+      "candidate_predictions": 37,
+      "changed": true
+    },
+    {
+      "image_id": 347664,
+      "baseline_predictions": 58,
+      "candidate_predictions": 25,
+      "changed": true
+    },
+    {
+      "image_id": 348045,
+      "baseline_predictions": 9,
+      "candidate_predictions": 7,
+      "changed": true
+    },
+    {
+      "image_id": 348216,
+      "baseline_predictions": 28,
+      "candidate_predictions": 23,
+      "changed": true
+    },
+    {
+      "image_id": 349860,
+      "baseline_predictions": 100,
+      "candidate_predictions": 80,
+      "changed": true
+    },
+    {
+      "image_id": 350003,
+      "baseline_predictions": 100,
+      "candidate_predictions": 86,
+      "changed": true
+    },
+    {
+      "image_id": 350833,
+      "baseline_predictions": 21,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 355257,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 356427,
+      "baseline_predictions": 100,
+      "candidate_predictions": 97,
+      "changed": true
+    },
+    {
+      "image_id": 356612,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 357238,
+      "baseline_predictions": 19,
+      "candidate_predictions": 16,
+      "changed": true
+    },
+    {
+      "image_id": 357567,
+      "baseline_predictions": 26,
+      "candidate_predictions": 14,
+      "changed": true
+    },
+    {
+      "image_id": 357903,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 359219,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 360564,
+      "baseline_predictions": 37,
+      "candidate_predictions": 25,
+      "changed": true
+    },
+    {
+      "image_id": 361103,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 361730,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 361919,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 362716,
+      "baseline_predictions": 26,
+      "candidate_predictions": 36,
+      "changed": true
+    },
+    {
+      "image_id": 363072,
+      "baseline_predictions": 21,
+      "candidate_predictions": 8,
+      "changed": true
+    },
+    {
+      "image_id": 365207,
+      "baseline_predictions": 85,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 367228,
+      "baseline_predictions": 20,
+      "candidate_predictions": 15,
+      "changed": true
+    },
+    {
+      "image_id": 368982,
+      "baseline_predictions": 29,
+      "candidate_predictions": 13,
+      "changed": true
+    },
+    {
+      "image_id": 369081,
+      "baseline_predictions": 36,
+      "candidate_predictions": 30,
+      "changed": true
+    },
+    {
+      "image_id": 369310,
+      "baseline_predictions": 77,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 370208,
+      "baseline_predictions": 88,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 370486,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 371749,
+      "baseline_predictions": 100,
+      "candidate_predictions": 61,
+      "changed": true
+    },
+    {
+      "image_id": 372349,
+      "baseline_predictions": 91,
+      "candidate_predictions": 39,
+      "changed": true
+    },
+    {
+      "image_id": 376112,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 376284,
+      "baseline_predictions": 100,
+      "candidate_predictions": 78,
+      "changed": true
+    },
+    {
+      "image_id": 376856,
+      "baseline_predictions": 35,
+      "candidate_predictions": 26,
+      "changed": true
+    },
+    {
+      "image_id": 381360,
+      "baseline_predictions": 34,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 383339,
+      "baseline_predictions": 10,
+      "candidate_predictions": 7,
+      "changed": true
+    },
+    {
+      "image_id": 384136,
+      "baseline_predictions": 78,
+      "candidate_predictions": 85,
+      "changed": true
+    },
+    {
+      "image_id": 384661,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 385029,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 390301,
+      "baseline_predictions": 60,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 393226,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 395343,
+      "baseline_predictions": 90,
+      "candidate_predictions": 56,
+      "changed": true
+    },
+    {
+      "image_id": 395903,
+      "baseline_predictions": 34,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 396580,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 398810,
+      "baseline_predictions": 50,
+      "candidate_predictions": 35,
+      "changed": true
+    },
+    {
+      "image_id": 400794,
+      "baseline_predictions": 88,
+      "candidate_predictions": 59,
+      "changed": true
+    },
+    {
+      "image_id": 402774,
+      "baseline_predictions": 29,
+      "candidate_predictions": 24,
+      "changed": true
+    },
+    {
+      "image_id": 404479,
+      "baseline_predictions": 25,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 404484,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 405432,
+      "baseline_predictions": 100,
+      "candidate_predictions": 62,
+      "changed": true
+    },
+    {
+      "image_id": 405691,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 406997,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 410880,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 411938,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 412286,
+      "baseline_predictions": 21,
+      "candidate_predictions": 11,
+      "changed": true
+    },
+    {
+      "image_id": 417085,
+      "baseline_predictions": 18,
+      "candidate_predictions": 8,
+      "changed": true
+    },
+    {
+      "image_id": 419312,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 419408,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 423971,
+      "baseline_predictions": 29,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 424642,
+      "baseline_predictions": 80,
+      "candidate_predictions": 49,
+      "changed": true
+    },
+    {
+      "image_id": 425925,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 426268,
+      "baseline_predictions": 80,
+      "candidate_predictions": 53,
+      "changed": true
+    },
+    {
+      "image_id": 426297,
+      "baseline_predictions": 1,
+      "candidate_predictions": 4,
+      "changed": true
+    },
+    {
+      "image_id": 426836,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 427077,
+      "baseline_predictions": 39,
+      "candidate_predictions": 32,
+      "changed": true
+    },
+    {
+      "image_id": 427655,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 430056,
+      "baseline_predictions": 50,
+      "candidate_predictions": 39,
+      "changed": true
+    },
+    {
+      "image_id": 430961,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 432898,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 433515,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 433915,
+      "baseline_predictions": 70,
+      "candidate_predictions": 46,
+      "changed": true
+    },
+    {
+      "image_id": 434479,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 436551,
+      "baseline_predictions": 32,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 437514,
+      "baseline_predictions": 87,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 438955,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 439773,
+      "baseline_predictions": 56,
+      "candidate_predictions": 37,
+      "changed": true
+    },
+    {
+      "image_id": 439854,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 440507,
+      "baseline_predictions": 45,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 443303,
+      "baseline_predictions": 100,
+      "candidate_predictions": 81,
+      "changed": true
+    },
+    {
+      "image_id": 445999,
+      "baseline_predictions": 32,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 446206,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 446574,
+      "baseline_predictions": 53,
+      "candidate_predictions": 32,
+      "changed": true
+    },
+    {
+      "image_id": 447187,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 448365,
+      "baseline_predictions": 52,
+      "candidate_predictions": 24,
+      "changed": true
+    },
+    {
+      "image_id": 449909,
+      "baseline_predictions": 28,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 450399,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 451693,
+      "baseline_predictions": 31,
+      "candidate_predictions": 20,
+      "changed": true
+    },
+    {
+      "image_id": 453341,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 453981,
+      "baseline_predictions": 10,
+      "candidate_predictions": 4,
+      "changed": true
+    },
+    {
+      "image_id": 455219,
+      "baseline_predictions": 43,
+      "candidate_predictions": 69,
+      "changed": true
+    },
+    {
+      "image_id": 455267,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 455624,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 455937,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 459757,
+      "baseline_predictions": 84,
+      "candidate_predictions": 47,
+      "changed": true
+    },
+    {
+      "image_id": 460147,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 462756,
+      "baseline_predictions": 100,
+      "candidate_predictions": 92,
+      "changed": true
+    },
+    {
+      "image_id": 463174,
+      "baseline_predictions": 38,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 463542,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 463647,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 464358,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 465675,
+      "baseline_predictions": 100,
+      "candidate_predictions": 48,
+      "changed": true
+    },
+    {
+      "image_id": 467776,
+      "baseline_predictions": 100,
+      "candidate_predictions": 58,
+      "changed": true
+    },
+    {
+      "image_id": 469067,
+      "baseline_predictions": 34,
+      "candidate_predictions": 32,
+      "changed": true
+    },
+    {
+      "image_id": 473219,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 474078,
+      "baseline_predictions": 95,
+      "candidate_predictions": 67,
+      "changed": true
+    },
+    {
+      "image_id": 475678,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 475732,
+      "baseline_predictions": 37,
+      "candidate_predictions": 37,
+      "changed": true
+    },
+    {
+      "image_id": 475779,
+      "baseline_predictions": 9,
+      "candidate_predictions": 1,
+      "changed": true
+    },
+    {
+      "image_id": 477288,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 479248,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 483667,
+      "baseline_predictions": 66,
+      "candidate_predictions": 66,
+      "changed": true
+    },
+    {
+      "image_id": 484404,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 486479,
+      "baseline_predictions": 10,
+      "candidate_predictions": 9,
+      "changed": true
+    },
+    {
+      "image_id": 488166,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 489014,
+      "baseline_predictions": 88,
+      "candidate_predictions": 68,
+      "changed": true
+    },
+    {
+      "image_id": 489842,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 491090,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 491213,
+      "baseline_predictions": 100,
+      "candidate_predictions": 72,
+      "changed": true
+    },
+    {
+      "image_id": 492077,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 493613,
+      "baseline_predictions": 18,
+      "candidate_predictions": 15,
+      "changed": true
+    },
+    {
+      "image_id": 494188,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 495732,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 496954,
+      "baseline_predictions": 39,
+      "candidate_predictions": 34,
+      "changed": true
+    },
+    {
+      "image_id": 497568,
+      "baseline_predictions": 100,
+      "candidate_predictions": 84,
+      "changed": true
+    },
+    {
+      "image_id": 497628,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 499181,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 500211,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 500826,
+      "baseline_predictions": 20,
+      "candidate_predictions": 12,
+      "changed": true
+    },
+    {
+      "image_id": 502168,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 502737,
+      "baseline_predictions": 67,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 503841,
+      "baseline_predictions": 32,
+      "candidate_predictions": 15,
+      "changed": true
+    },
+    {
+      "image_id": 505451,
+      "baseline_predictions": 58,
+      "candidate_predictions": 41,
+      "changed": true
+    },
+    {
+      "image_id": 506178,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 506707,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 514540,
+      "baseline_predictions": 9,
+      "candidate_predictions": 5,
+      "changed": true
+    },
+    {
+      "image_id": 514586,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 515579,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 516708,
+      "baseline_predictions": 74,
+      "candidate_predictions": 51,
+      "changed": true
+    },
+    {
+      "image_id": 519208,
+      "baseline_predictions": 14,
+      "candidate_predictions": 18,
+      "changed": true
+    },
+    {
+      "image_id": 519338,
+      "baseline_predictions": 32,
+      "candidate_predictions": 31,
+      "changed": true
+    },
+    {
+      "image_id": 520659,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 521540,
+      "baseline_predictions": 96,
+      "candidate_predictions": 48,
+      "changed": true
+    },
+    {
+      "image_id": 522393,
+      "baseline_predictions": 100,
+      "candidate_predictions": 94,
+      "changed": true
+    },
+    {
+      "image_id": 523807,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 526751,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 527750,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 530162,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 532493,
+      "baseline_predictions": 41,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 535578,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 536073,
+      "baseline_predictions": 35,
+      "candidate_predictions": 22,
+      "changed": true
+    },
+    {
+      "image_id": 537053,
+      "baseline_predictions": 2,
+      "candidate_predictions": 2,
+      "changed": true
+    },
+    {
+      "image_id": 537355,
+      "baseline_predictions": 64,
+      "candidate_predictions": 39,
+      "changed": true
+    },
+    {
+      "image_id": 537812,
+      "baseline_predictions": 69,
+      "candidate_predictions": 39,
+      "changed": true
+    },
+    {
+      "image_id": 540466,
+      "baseline_predictions": 41,
+      "candidate_predictions": 44,
+      "changed": true
+    },
+    {
+      "image_id": 541634,
+      "baseline_predictions": 100,
+      "candidate_predictions": 89,
+      "changed": true
+    },
+    {
+      "image_id": 542127,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 543047,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 544306,
+      "baseline_predictions": 15,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 545407,
+      "baseline_predictions": 1,
+      "candidate_predictions": 1,
+      "changed": true
+    },
+    {
+      "image_id": 546219,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 546823,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 547854,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 550426,
+      "baseline_predictions": 73,
+      "candidate_predictions": 38,
+      "changed": true
+    },
+    {
+      "image_id": 551215,
+      "baseline_predictions": 37,
+      "candidate_predictions": 19,
+      "changed": true
+    },
+    {
+      "image_id": 551780,
+      "baseline_predictions": 33,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 553339,
+      "baseline_predictions": 47,
+      "candidate_predictions": 35,
+      "changed": true
+    },
+    {
+      "image_id": 553669,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 555705,
+      "baseline_predictions": 68,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 558114,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 558558,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 558854,
+      "baseline_predictions": 100,
+      "candidate_predictions": 76,
+      "changed": true
+    },
+    {
+      "image_id": 560011,
+      "baseline_predictions": 55,
+      "candidate_predictions": 13,
+      "changed": true
+    },
+    {
+      "image_id": 560279,
+      "baseline_predictions": 70,
+      "candidate_predictions": 42,
+      "changed": true
+    },
+    {
+      "image_id": 560371,
+      "baseline_predictions": 2,
+      "candidate_predictions": 0,
+      "changed": true
+    },
+    {
+      "image_id": 561009,
+      "baseline_predictions": 10,
+      "candidate_predictions": 4,
+      "changed": true
+    },
+    {
+      "image_id": 562229,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 562443,
+      "baseline_predictions": 72,
+      "candidate_predictions": 63,
+      "changed": true
+    },
+    {
+      "image_id": 563604,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 564091,
+      "baseline_predictions": 100,
+      "candidate_predictions": 92,
+      "changed": true
+    },
+    {
+      "image_id": 565563,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 568439,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 570448,
+      "baseline_predictions": 95,
+      "candidate_predictions": 88,
+      "changed": true
+    },
+    {
+      "image_id": 571313,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 571804,
+      "baseline_predictions": 57,
+      "candidate_predictions": 52,
+      "changed": true
+    },
+    {
+      "image_id": 571857,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 571943,
+      "baseline_predictions": 32,
+      "candidate_predictions": 17,
+      "changed": true
+    },
+    {
+      "image_id": 572956,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    },
+    {
+      "image_id": 574520,
+      "baseline_predictions": 100,
+      "candidate_predictions": 21,
+      "changed": true
+    },
+    {
+      "image_id": 575372,
+      "baseline_predictions": 47,
+      "candidate_predictions": 47,
+      "changed": true
+    },
+    {
+      "image_id": 576052,
+      "baseline_predictions": 23,
+      "candidate_predictions": 6,
+      "changed": true
+    },
+    {
+      "image_id": 578792,
+      "baseline_predictions": 27,
+      "candidate_predictions": 10,
+      "changed": true
+    },
+    {
+      "image_id": 579970,
+      "baseline_predictions": 100,
+      "candidate_predictions": 100,
+      "changed": true
+    }
+  ],
+  "baseline": "D:\\cv-detection-test-lab\\reports\\baseline",
+  "candidate": "D:\\cv-detection-test-lab\\reports\\candidate_yolo11s",
+  "interpretation": "Comparison of the explicitly recorded model/config changes."
+}

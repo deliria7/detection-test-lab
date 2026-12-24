@@ -1,0 +1,143 @@
+name: CI Quality Gate & Docker Smoke
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-and-agent-eval:
+    name: Unit Tests & AI Triage Eval (16 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements-docker.txt"
+
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-docker.txt
+
+      - name: Run offline unit, API contract, regression gate & agent tests
+        run: |
+          mkdir -p ci-artifacts
+          pytest tests -m "not e2e" -v --junitxml=ci-artifacts/unit-junit.xml
+
+      - name: Run 16-case AI Triage Agent benchmark gate
+        run: |
+          python scripts/evaluate_triage_agent.py eval --output ci-artifacts/triage_eval
+
+      - name: Upload unit & agent eval artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-and-agent-eval-reports
+          path: ci-artifacts/
+
+  playwright-e2e:
+    name: Playwright POM E2E Suite (12 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements-ci.txt"
+
+      - name: Install CI & Playwright dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run Playwright POM end-to-end tests
+        run: |
+          mkdir -p ci-artifacts
+          pytest tests/e2e -v --junitxml=ci-artifacts/e2e-junit.xml
+
+      - name: Upload E2E report and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-artifacts
+          path: |
+            ci-artifacts/e2e-junit.xml
+            reports/e2e_artifacts/
+          if-no-files-found: ignore
+
+  docker-build-smoke:
+    name: Docker Build & Live Container Smoke
+    runs-on: ubuntu-latest
+    needs: [unit-and-agent-eval]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t detection-test-lab:ci .
+
+      - name: Boot container and verify health, workbench API & AI triage
+        run: |
+          set -e
+          docker run -d --name workbench-smoke -p 127.0.0.1:8787:8787 detection-test-lab:ci
+          trap 'docker logs workbench-smoke || true; docker rm -f workbench-smoke || true' EXIT
+
+          python - <<'PY'
+          import json, time, urllib.request
+
+          base = "http://127.0.0.1:8787"
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen(f"{base}/api/health", timeout=2) as r:
+                      health = json.loads(r.read().decode())
+                      if health.get("ready") is True:
+                          break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Container failed to become healthy within 30s")
+
+          with urllib.request.urlopen(f"{base}/api/overview", timeout=5) as r:
+              overview = json.loads(r.read().decode())
+              assert overview["baseline"] is not None, "baseline summary missing in container"
+
+          with urllib.request.urlopen(f"{base}/api/triage/scenarios", timeout=5) as r:
+              scenarios = json.loads(r.read().decode())
+              reg_ids = [item["run_id"] for item in scenarios["regression_runs"]]
+              assert "default" in reg_ids and "20261023-165336-08d265e7f0" in reg_ids
+
+          req = urllib.request.Request(
+              f"{base}/api/triage/diagnose",
+              data=json.dumps({
+                  "question": "分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。",
+                  "run_id": "20261023-165336-08d265e7f0",
+                  "provider_mode": "deterministic",
+              }).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=10) as r:
+              triage = json.loads(r.read().decode())
+              assert triage["verdict"] == "FAIL", triage
+              assert triage["grounding_check"]["passed"] is True, triage
+              assert any("person" in c for c in triage["root_causes"]), triage
+
+          print("Docker live smoke checks passed:", triage["summary"])
+          PY

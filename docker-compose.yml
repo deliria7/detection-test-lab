@@ -1,0 +1,21 @@
+services:
+  detection-workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: detection-test-lab
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      PLATFORM_HOST: "0.0.0.0"
+      PLATFORM_PORT: "8787"
+      # 可选：配置后 AI 归因诊断支持切换外部 OpenAI 兼容大模型，不配则默认离线确定性模式
+      TRIAGE_LLM_API_KEY: "${TRIAGE_LLM_API_KEY:-}"
+      TRIAGE_LLM_BASE_URL: "${TRIAGE_LLM_BASE_URL:-https://api.openai.com/v1}"
+      TRIAGE_LLM_MODEL: "${TRIAGE_LLM_MODEL:-gpt-4o-mini}"
+    volumes:
+      - platform_state:/app/.platform
+    restart: unless-stopped
+
+volumes:
+  platform_state:
