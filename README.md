@@ -119,7 +119,7 @@ JMeter 压测入口（便携安装 Apache JMeter 5.6.3 后可直接运行，自�
 - `JMeter_2_smoke.cmd`：执行单请求冒烟与 JSON 响应契约校验；
 - `JMeter_3_load.cmd`：执行 1 / 4 / 8 / 16 / 32 / 64 逐级并发及单用户恢复压测并汇总稳态报告与进程树资源指标。
 
-### 4. Docker 容器化部署与 GitHub Actions CI
+### 4. Docker 容器化部署、Hugging Face Spaces 与 GitHub Actions CI
 
 使用 Docker Compose 一键构建并启动可视化工作台（支持 Linux / Windows / macOS，任务数据库持久化至命名卷 `platform_state`）：
 
@@ -135,10 +135,13 @@ docker build -t detection-test-lab .
 docker run -d --name detection-test-lab -p 127.0.0.1:8787:8787 detection-test-lab
 ```
 
+**免费公网在线演示（Hugging Face Spaces Docker SDK）**：
+仓库已内置轻量无 `torch` 演示镜像（[Dockerfile.hf](Dockerfile.hf)，监听 `7860`、UID `1000`、`PLATFORM_READONLY_DEMO=1` 只读保护）、Space 配置（[deploy/hf_space/README.md](deploy/hf_space/README.md)）、一键部署脚本（[scripts/deploy_hf_space.py](scripts/deploy_hf_space.py)）以及自动同步工作流（[deploy-hf-space.yml](.github/workflows/deploy-hf-space.yml)）。在 GitHub 仓库 Secrets 中配置 `HF_TOKEN` 与 `HF_SPACE_ID`（如 `<username>/detection-test-lab`）后，每次推送自动发布在线只读演示版（支持实时 AI 归因诊断与 16 项 Agent 评测）。
+
 每次 `push` 或 `pull_request` 至 `main` 分支，GitHub Actions（[ci.yml](.github/workflows/ci.yml)）自动触发三项检查：
 1. **`unit-and-agent-eval`**：在 Ubuntu Runner 运行全部离线单元测试、API 契约、回归门禁与 16 项 AI Agent 评测基准，上传 JUnit 与评测报告；
 2. **`playwright-e2e`**：安装无头 Chromium 运行 12 项 Playwright POM 浏览器端到端用例，失败时自动归档页面截图与 Trace 诊断包；
-3. **`docker-build-smoke`**：真实构建 `Dockerfile`、拉起容器并验证 `/api/health`、`/api/overview` 与 `/api/triage/diagnose` 端到端接口连通性。
+3. **`docker-build-smoke`**：真实构建完整版 `Dockerfile` 与 Hugging Face 轻量演示版 `Dockerfile.hf`，拉起容器验证 `/api/health`、只读保护（`403`）、反代同源头与 `/api/triage/diagnose` 端到端连通性。
 
 ## 关键评测约定
 

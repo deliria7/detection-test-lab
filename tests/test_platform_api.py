@@ -18,7 +18,7 @@ def make_client(tmp_path):
 def test_overview_runs_report_and_job_contract(tmp_path):
     client, manager = make_client(tmp_path)
     with client:
-        assert client.get("/api/health").json() == {"service": "cv-detection-platform", "ready": True}
+        assert client.get("/api/health").json() == {"service": "cv-detection-platform", "ready": True, "readonly_demo": False}
         overview = client.get("/api/overview").json()
         assert overview["baseline"]["sample_size"] == 8
         assert overview["dataset"]["available"] is False
@@ -124,3 +124,41 @@ def test_triage_api_scenarios_diagnose_and_validation(tmp_path):
         ev = client.get("/api/triage/eval")
         assert ev.status_code == 200
         assert ev.json()["summary"] is None
+
+
+def test_readonly_demo_blocks_jobs_and_shutdown_but_allows_triage_and_proxy_origin(tmp_path):
+    reg_dir = tmp_path / "reports/regression"
+    reg_dir.mkdir(parents=True)
+    (reg_dir / "comparison.json").write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "comparable": True,
+                "passed": True,
+                "image_count": 8,
+                "metrics": [
+                    {"metric": "map", "baseline": 0.4, "candidate": 0.45, "delta": 0.05, "max_drop": 0.01, "pass": True},
+                ],
+                "config_changes": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    app = create_app(tmp_path, start_worker=False, readonly_demo=True)
+    with TestClient(app) as client:
+        assert client.get("/api/health").json()["readonly_demo"] is True
+        assert client.get("/api/overview").json()["readonly_demo"] is True
+        assert client.post("/api/jobs", json={"kind": "tests"}).status_code == 403
+        assert client.post("/api/jobs/any/cancel").status_code == 403
+        assert client.post("/api/shutdown").status_code == 403
+        # 支持 Hugging Face Spaces 反代 X-Forwarded-Host 同源校验
+        resp = client.post(
+            "/api/triage/diagnose",
+            json={"question": "检查主回归门禁", "run_id": "default", "provider_mode": "deterministic"},
+            headers={
+                "Origin": "https://demo-user-detection-test-lab.hf.space",
+                "X-Forwarded-Host": "demo-user-detection-test-lab.hf.space",
+            },
+        )
+        assert resp.status_code == 200
+        assert resp.json()["verdict"] == "PASS"

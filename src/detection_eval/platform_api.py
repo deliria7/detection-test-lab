@@ -13,30 +13,44 @@ from detection_eval.triage_eval import run_triage_eval
 from detection_eval.triage_tools import list_triage_runs
 
 
-def create_app(root=None, manager=None, start_worker=True):
+def create_app(root=None, manager=None, start_worker=True, readonly_demo=None):
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
+    if readonly_demo is None:
+        readonly_demo = os.environ.get("PLATFORM_READONLY_DEMO", "").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+            "on",
+        }
     manager = manager or JobManager(root)
     runs = manager.runs
 
     @asynccontextmanager
     async def lifespan(app):
-        if start_worker:
+        if start_worker and not readonly_demo:
             manager.start()
         try:
             yield
         finally:
-            if start_worker:
+            if start_worker and not readonly_demo:
                 manager.shutdown()
 
     app = FastAPI(title="Detection evaluation workbench", lifespan=lifespan)
     app.state.manager = manager
+    app.state.readonly_demo = readonly_demo
 
     @app.get("/api/health")
     def health():
-        return {"service": "cv-detection-platform", "ready": True}
+        return {
+            "service": "cv-detection-platform",
+            "ready": True,
+            "readonly_demo": readonly_demo,
+        }
 
     @app.post("/api/shutdown")
     def shutdown():
+        if readonly_demo:
+            raise HTTPException(403, "在线只读演示模式已禁用远程关机接口")
         callback = getattr(app.state, "request_shutdown", None)
         if callback is None:
             raise HTTPException(503, "Server shutdown callback is not configured")
@@ -45,12 +59,21 @@ def create_app(root=None, manager=None, start_worker=True):
 
     @app.middleware("http")
     async def local_browser_boundary(request: Request, call_next):
-        # Reject cross-origin browser writes to the unauthenticated local launcher.
+        # Reject cross-origin browser writes; also honor reverse-proxy X-Forwarded-Host (e.g. HF Spaces).
         origin = request.headers.get("origin")
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} and origin:
             from urllib.parse import urlparse
             parsed = urlparse(origin)
-            if parsed.netloc != request.headers.get("host") or parsed.scheme not in {"http", "https"}:
+            allowed_hosts = {
+                h.strip()
+                for raw in (
+                    request.headers.get("host", ""),
+                    request.headers.get("x-forwarded-host", ""),
+                )
+                for h in raw.split(",")
+                if h.strip()
+            }
+            if parsed.netloc not in allowed_hosts or parsed.scheme not in {"http", "https"}:
                 from fastapi.responses import JSONResponse
                 return JSONResponse({"detail": "Cross-origin writes are not allowed"}, status_code=403)
         return await call_next(request)
@@ -71,6 +94,7 @@ def create_app(root=None, manager=None, start_worker=True):
                             "audit": read_json(root / "reports/dataset_audit.json")},
                 "models": [{"id": m, "name": f"YOLO11{m}", "available": (root / f"weights/yolo11{m}.pt").is_file()} for m in ("n", "s")],
                 "jobs": counts, "baseline": existing.get("baseline"), "candidate": existing.get("candidate_yolo11s"),
+                "readonly_demo": readonly_demo,
                 "reports": {kind: runs.report(kind)["summary"] for kind in ("robustness", "regression", "performance", "tests")}}
 
     @app.get("/api/runs")
@@ -103,6 +127,8 @@ def create_app(root=None, manager=None, start_worker=True):
 
     @app.post("/api/jobs", status_code=201)
     def submit_job(params: dict = Body(...)):
+        if readonly_demo:
+            raise HTTPException(403, "公网只读演示模式暂不支持新建本地推理/压测任务，请通过 Docker 启动完整版体验")
         try:
             return manager.submit(params)
         except ValueError as exc:
@@ -118,6 +144,8 @@ def create_app(root=None, manager=None, start_worker=True):
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel(job_id: str):
+        if readonly_demo:
+            raise HTTPException(403, "公网只读演示模式暂不支持取消任务")
         try:
             return manager.cancel(job_id)
         except ValueError as exc:
@@ -206,17 +234,19 @@ def create_app(root=None, manager=None, start_worker=True):
 
     @app.post("/api/triage/eval")
     def trigger_triage_eval():
+        out_dir = None if readonly_demo else root / "reports/triage_eval"
         summary = run_triage_eval(
             reports_dir=root / "reports",
-            output_dir=root / "reports/triage_eval",
+            output_dir=out_dir,
         )
-        return {
-            "summary": summary,
-            "artifacts": [
-                {"name": "评测汇总 JSON", "url": "/artifacts/triage_eval/summary.json"},
-                {"name": "评测报告 Markdown", "url": "/artifacts/triage_eval/report.md"},
-            ],
-        }
+        artifacts = []
+        for rel, label in (
+            ("triage_eval/summary.json", "评测汇总 JSON"),
+            ("triage_eval/report.md", "评测报告 Markdown"),
+        ):
+            if (root / "reports" / rel).is_file():
+                artifacts.append({"name": label, "url": f"/artifacts/{rel}"})
+        return {"summary": summary, "artifacts": artifacts}
 
     @app.get("/artifacts/{path:path}")
     def artifact(path: str):

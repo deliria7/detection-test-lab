@@ -1,0 +1,6 @@
+# Hugging Face Spaces 在线只读演示与 AI 归因诊断轻量依赖（约 20 MB，15 秒极速构建）
+fastapi>=0.115
+uvicorn>=0.30
+httpx>=0.27
+psutil>=6.0
+PyYAML>=6.0

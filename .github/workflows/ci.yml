@@ -141,3 +141,62 @@ jobs:
 
           print("Docker live smoke checks passed:", triage["summary"])
           PY
+
+      - name: Build and smoke-test Hugging Face Spaces Docker image (Dockerfile.hf)
+        run: |
+          set -e
+          docker build -f Dockerfile.hf -t detection-test-lab:hf .
+          docker run -d --name workbench-hf-smoke -p 127.0.0.1:7860:7860 detection-test-lab:hf
+          trap 'docker logs workbench-hf-smoke || true; docker rm -f workbench-hf-smoke || true' EXIT
+
+          python - <<'PY'
+          import json, time, urllib.error, urllib.request
+
+          base = "http://127.0.0.1:7860"
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen(f"{base}/api/health", timeout=2) as r:
+                      health = json.loads(r.read().decode())
+                      if health.get("ready") is True and health.get("readonly_demo") is True:
+                          break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("HF Space container failed to become healthy within 30s")
+
+          # 校验公网只读保护：禁止远程新建任务与关机
+          for path, payload in (("/api/jobs", {"kind": "tests"}), ("/api/shutdown", {})):
+              req = urllib.request.Request(
+                  f"{base}{path}",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              try:
+                  urllib.request.urlopen(req, timeout=5)
+                  raise SystemExit(f"Expected 403 for {path} in readonly demo mode")
+              except urllib.error.HTTPError as err:
+                  assert err.code == 403, f"Unexpected status {err.code} for {path}"
+
+          # 校验公网在线体验：反代同源头 + 8 图 FAIL 实时归因与防幻觉核验
+          req = urllib.request.Request(
+              f"{base}/api/triage/diagnose",
+              data=json.dumps({
+                  "question": "分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。",
+                  "run_id": "20261023-165336-08d265e7f0",
+                  "provider_mode": "deterministic",
+              }).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "Origin": "https://demo-detection-test-lab.hf.space",
+                  "X-Forwarded-Host": "demo-detection-test-lab.hf.space",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=10) as r:
+              triage = json.loads(r.read().decode())
+              assert triage["verdict"] == "FAIL", triage
+              assert triage["grounding_check"]["passed"] is True, triage
+
+          print("Hugging Face Space Dockerfile.hf smoke checks passed!")
+          PY

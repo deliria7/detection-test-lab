@@ -1,0 +1,49 @@
+name: Deploy to Hugging Face Space
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "web/**"
+      - "scripts/serve_platform.py"
+      - "scripts/deploy_hf_space.py"
+      - "Dockerfile.hf"
+      - "requirements-hf.txt"
+      - "deploy/hf_space/**"
+      - "reports/**"
+
+jobs:
+  sync-hf-space:
+    name: Sync Lightweight Demo to Hugging Face Space
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Hugging Face deployment secrets
+        id: check
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: |
+          if [ -n "$HF_TOKEN" ] && [ -n "$HF_SPACE_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "HF_TOKEN / HF_SPACE_ID secrets are not configured yet; skipping Space sync."
+          fi
+
+      - name: Set up Python 3.11
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Stage and push bundle to Hugging Face Space
+        if: steps.check.outputs.ready == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: python scripts/deploy_hf_space.py --space-id "$HF_SPACE_ID"
