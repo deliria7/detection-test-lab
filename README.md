@@ -1,6 +1,9 @@
 # 目标检测算法评测与自动化回归平台（detection-test-lab）
 
 [![CI Quality Gate & Docker Smoke](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml)
+[![Hugging Face Spaces Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-yellow)](https://huggingface.co/spaces/deliria7/detection-test-lab)
+
+> **公网在线演示（免安装直接体验 AI 归因诊断、错例筛选与 16 项 Agent 评测）**：[Hugging Face Space 展示页](https://huggingface.co/spaces/deliria7/detection-test-lab) · [直连体验页](https://deliria7-detection-test-lab.hf.space)
 
 面向计算机视觉目标检测场景的本地一体化评测、回归门禁、AI 归因诊断与自动化测试平台。基于官方 YOLO11 预训练检测器，完成固定 COCO 验证子集审计、正式 COCOeval 效果评测、错例几何归因与可视化叠框、光度扰动鲁棒性对照、模型版本回归门禁、FastAPI + SQLite 本地任务调度平台、基于 Function Calling 的 AI 回归归因 Agent 与 16 项防幻觉评测基准、`Playwright` POM 端到端 UI 自动化测试、`pytest` 自动化测试套件以及 JMeter 分档并发压测。
 
