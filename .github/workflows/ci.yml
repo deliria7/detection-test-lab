@@ -40,6 +40,10 @@ jobs:
         run: |
           python scripts/evaluate_triage_agent.py eval --output ci-artifacts/triage_eval
 
+      - name: Verify configurable YAML gate + AI triage + Feishu/DingTalk alert payload
+        run: |
+          python scripts/ci_gate_notify.py --profile smoke_8_negative --run-id 20261023-165336-08d265e7f0 --dry-run --allow-fail-exit-zero --output ci-artifacts/gate_alerts
+
       - name: Upload unit & agent eval artifacts
         if: always()
         uses: actions/upload-artifact@v4

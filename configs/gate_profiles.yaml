@@ -1,0 +1,65 @@
+# 多项目可配置质量门禁与版本化测试集注册表
+schema_version: "1.0"
+
+datasets:
+  coco_val500_v1:
+    description: "COCO val2017 固定 500 图验证子集（seed=20261023）"
+    version: "v1.0.0"
+    size: 500
+    annotation_sha256: "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    owner: "cv-qa-team"
+
+  smoke_8_negative_v1:
+    description: "8 图门禁退化验证负例集（用于验证 Recall 超限拦截与告警闭环）"
+    version: "v1.0.0"
+    size: 8
+    owner: "cv-qa-team"
+
+profiles:
+  default_500_release:
+    project: "detection-core"
+    dataset: "coco_val500_v1"
+    description: "主干版本发版质量门禁（固定 500 图）"
+    allow_config_changes:
+      - "weights"
+    rules:
+      - metric: "map"
+        section: "coco"
+        max_drop: 0.01
+        min_value: 0.40
+      - metric: "recall"
+        section: "operating_point"
+        max_drop: 0.02
+        min_value: 0.50
+      - metric: "precision"
+        section: "operating_point"
+        max_drop: 0.03
+        min_value: 0.70
+    alert:
+      channels: ["feishu", "dingtalk"]
+      notify_on: ["FAIL", "NOT_COMPARABLE"]
+      owners:
+        - name: "算法负责人"
+          feishu_open_id: "ou_algorithm_owner"
+          mobile: "13800138000"
+
+  smoke_8_negative:
+    project: "detection-core"
+    dataset: "smoke_8_negative_v1"
+    description: "8 图快速回归门禁（含自动 AI 归因与告警联动）"
+    allow_config_changes:
+      - "weights"
+    rules:
+      - metric: "map"
+        section: "coco"
+        max_drop: 0.01
+      - metric: "recall"
+        section: "operating_point"
+        max_drop: 0.02
+    alert:
+      channels: ["feishu", "dingtalk"]
+      notify_on: ["FAIL", "NOT_COMPARABLE"]
+      owners:
+        - name: "视觉检测研发"
+          feishu_open_id: "ou_cv_owner"
+          mobile: "13800138001"

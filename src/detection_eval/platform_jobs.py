@@ -77,6 +77,14 @@ class RunRepository:
     def __init__(self, root: Path, manager=None):
         self.root = Path(root).resolve()
         self.manager = manager
+        self._bad_case_store = None
+
+    def _get_bad_case_store(self):
+        if self._bad_case_store is None:
+            from .storage import BadCaseStore
+
+            self._bad_case_store = BadCaseStore(root=self.root)
+        return self._bad_case_store
 
     def directories(self):
         found = {name: self.root / "reports" / name for name in ("baseline", "candidate_yolo11s")}
@@ -124,9 +132,22 @@ class RunRepository:
         directory = self.directory(run_id)
         images = {str(r["image_id"]): r for r in read_json(directory / "inference.json", {}).get("images", [])}
         path = directory / "bad_cases.csv"
-        rows = []
-        categories, hints = set(), set()
-        if path.exists():
+        if not path.exists():
+            return {"items": [], "total": 0, "page": page, "page_size": page_size, "categories": [], "hints": []}
+        try:
+            store = self._get_bad_case_store()
+            store.ensure_synced(run_id=run_id, csv_path=path, image_meta=images)
+            return store.query(
+                run_id=run_id,
+                kind=kind,
+                hint=hint,
+                category=category,
+                page=page,
+                page_size=page_size,
+            )
+        except ImportError:
+            rows = []
+            categories, hints = set(), set()
             with path.open(encoding="utf-8-sig", newline="") as stream:
                 for row in csv.DictReader(stream):
                     categories.add(row["name"])
@@ -141,9 +162,9 @@ class RunRepository:
                     row["image_url"] = f"/api/runs/{quote(run_id, safe='')}/images/{row['image_id']}"
                     row["image_width"], row["image_height"] = image.get("width"), image.get("height")
                     rows.append(row)
-        start = (page - 1) * page_size
-        return {"items": rows[start:start + page_size], "total": len(rows), "page": page, "page_size": page_size,
-                "categories": sorted(categories), "hints": sorted(hints)}
+            start = (page - 1) * page_size
+            return {"items": rows[start:start + page_size], "total": len(rows), "page": page, "page_size": page_size,
+                    "categories": sorted(categories), "hints": sorted(hints)}
 
     def report(self, kind):
         folders = {"robustness": "robustness_yolo11n", "regression": "regression", "performance": "performance", "tests": "tests"}

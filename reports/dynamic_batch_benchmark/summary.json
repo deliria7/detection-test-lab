@@ -1,0 +1,174 @@
+{
+  "device": "NVIDIA GeForce RTX 5060",
+  "weights": "weights/yolo11n.pt",
+  "sample_images": 50,
+  "requests_per_level": 160,
+  "serial": {
+    "mode": "serial",
+    "max_batch_size": 1,
+    "max_wait_ms": 0.0,
+    "phases": [
+      {
+        "concurrency": 1,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 6.371,
+        "throughput_rps": 25.12,
+        "p50_ms": 38.05,
+        "p95_ms": 53.03,
+        "p99_ms": 54.69,
+        "queue_wait_p50_ms": 0.0,
+        "avg_batch_size": 1.0
+      },
+      {
+        "concurrency": 16,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 2.78,
+        "throughput_rps": 57.54,
+        "p50_ms": 236.48,
+        "p95_ms": 506.02,
+        "p99_ms": 593.03,
+        "queue_wait_p50_ms": 189.07,
+        "avg_batch_size": 1.0
+      },
+      {
+        "concurrency": 32,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 2.975,
+        "throughput_rps": 53.78,
+        "p50_ms": 480.58,
+        "p95_ms": 929.51,
+        "p99_ms": 939.97,
+        "queue_wait_p50_ms": 435.08,
+        "avg_batch_size": 1.0
+      },
+      {
+        "concurrency": 64,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 2.807,
+        "throughput_rps": 57.0,
+        "p50_ms": 942.91,
+        "p95_ms": 1250.54,
+        "p99_ms": 1265.97,
+        "queue_wait_p50_ms": 567.52,
+        "avg_batch_size": 1.0
+      }
+    ]
+  },
+  "dynamic_batch": {
+    "mode": "dynamic_batch",
+    "max_batch_size": 8,
+    "max_wait_ms": 10.0,
+    "phases": [
+      {
+        "concurrency": 1,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 9.417,
+        "throughput_rps": 16.99,
+        "p50_ms": 56.48,
+        "p95_ms": 74.41,
+        "p99_ms": 87.42,
+        "queue_wait_p50_ms": 13.88,
+        "avg_batch_size": 1.0
+      },
+      {
+        "concurrency": 16,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 1.611,
+        "throughput_rps": 99.34,
+        "p50_ms": 153.4,
+        "p95_ms": 175.84,
+        "p99_ms": 228.89,
+        "queue_wait_p50_ms": 13.75,
+        "avg_batch_size": 8.0
+      },
+      {
+        "concurrency": 32,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 1.621,
+        "throughput_rps": 98.72,
+        "p50_ms": 287.86,
+        "p95_ms": 334.17,
+        "p99_ms": 363.2,
+        "queue_wait_p50_ms": 156.97,
+        "avg_batch_size": 7.81
+      },
+      {
+        "concurrency": 64,
+        "requests": 160,
+        "successful": 160,
+        "errors": 0,
+        "wall_s": 1.651,
+        "throughput_rps": 96.89,
+        "p50_ms": 550.03,
+        "p95_ms": 671.33,
+        "p99_ms": 676.26,
+        "queue_wait_p50_ms": 271.21,
+        "avg_batch_size": 7.81
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "concurrency": 1,
+      "serial_p95_ms": 53.03,
+      "dynamic_p95_ms": 74.41,
+      "p95_change_pct": 40.32,
+      "serial_rps": 25.12,
+      "dynamic_rps": 16.99,
+      "rps_change_pct": -32.36,
+      "serial_errors": 0,
+      "dynamic_errors": 0,
+      "avg_batch_size": 1.0
+    },
+    {
+      "concurrency": 16,
+      "serial_p95_ms": 506.02,
+      "dynamic_p95_ms": 175.84,
+      "p95_change_pct": -65.25,
+      "serial_rps": 57.54,
+      "dynamic_rps": 99.34,
+      "rps_change_pct": 72.65,
+      "serial_errors": 0,
+      "dynamic_errors": 0,
+      "avg_batch_size": 8.0
+    },
+    {
+      "concurrency": 32,
+      "serial_p95_ms": 929.51,
+      "dynamic_p95_ms": 334.17,
+      "p95_change_pct": -64.05,
+      "serial_rps": 53.78,
+      "dynamic_rps": 98.72,
+      "rps_change_pct": 83.56,
+      "serial_errors": 0,
+      "dynamic_errors": 0,
+      "avg_batch_size": 7.81
+    },
+    {
+      "concurrency": 64,
+      "serial_p95_ms": 1250.54,
+      "dynamic_p95_ms": 671.33,
+      "p95_change_pct": -46.32,
+      "serial_rps": 57.0,
+      "dynamic_rps": 96.89,
+      "rps_change_pct": 69.98,
+      "serial_errors": 0,
+      "dynamic_errors": 0,
+      "avg_batch_size": 7.81
+    }
+  ]
+}

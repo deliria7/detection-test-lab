@@ -24,6 +24,7 @@
 - [项目实测总报告](reports/project_summary.md) 与 [实测总览图](reports/project_overview.png)
 - [可视化自动化平台验收报告](reports/platform_acceptance/验收报告.md)
 - [JMeter 性能与逐级压力测试实测报告](reports/jmeter/20261103-134816/实测报告.md)
+- [动态微批（Dynamic Batching）vs 串行推理 RTX 5060 实测对照报告](reports/dynamic_batch_benchmark/report.md)
 - [AI 归因 Agent 自动化评测报告（16 项基准）](reports/triage_eval/report.md)
 - [工程难点与故障排查记录](docs/工程难点与落地记录.md) · [开源项目设计参考](docs/开源项目对标.md)
 
@@ -34,7 +35,9 @@
 | 错例分析 | 导出 YOLO11n 基准 2,399 条 FP/FN 错例明细（657 FP / 1,742 FN），按类别混淆、定位偏差、重复检测等几何线索分类归档并支持平台原图叠框复核 |
 | 鲁棒性对照 | 同 100 图构造 `clean` / 亮度（×0.6） / 噪声（`sigma=15`） / 模糊（`5×5, sigma=1.5`）确定性扰动；噪声场景下 `mAP` 较 `clean` 基线下降 7.57 个百分点 |
 | 回归门禁 | `n → s` 校验数据哈希、图像 ID 清单与指标协议一致性，显式允许权重变更；500 图与 100 图回归 `PASS`，8 图负例 Recall 下降 7.32 个百分点自动触发 `FAIL` 拦截 |
-| 自动化测试 | 175 项 `pytest` + 17 个子测试全通过：含离线契约与回归门禁单测、13 项 AI Agent 工具/防幻觉单测，以及 12 项 `Playwright` POM 真实浏览器 E2E 测试（失败自动保存截图与 Trace 包、390px 移动端零横向溢出） |
+| 自动化测试 | 184 项 `pytest` + 17 个子测试全通过：含离线契约与回归门禁单测、13 项 AI Agent 单测、8 项多后端/动态微批/复合索引/Celery/Webhook 架构测试，以及 12 项 `Playwright` POM 真实浏览器 E2E（失败自动保存截图与 Trace、390px 移动端零横向溢出） |
+| 架构可扩展性 | 抽象 `DetectorAdapter` 统一协议（支持本地 YOLO、远程黑盒 HTTP 与 ONNX 插件零改代码接入）；`SQLAlchemy 2.0` 错例库建 `(run_id, kind, category_name, hint)` 复合索引（兼容 PostgreSQL/MySQL/SQLite）；提供 `Redis + Celery` 多 Worker 调度与 `docker-compose.prod.yml`；支持 YAML 可配置门禁与失败自动 AI 归因 → 飞书卡片 / 钉钉加签 Webhook 告警 |
+| 动态微批优化 | `DynamicBatchInferenceService`（`batch=8, max_wait=10ms`）在 RTX 5060 同 50 图实测对照：16/32/64 并发 P95 延迟较串行分别下降 **65.2% / 64.0% / 46.3%**，吞吐分别提升 **+72.7% / +83.6% / +70.0%**（同步量化了 1 并发下攒批窗口带来的 +40.3% 延迟权衡） |
 | AI 归因与评测 | `triage_tools` + `triage_agent` + `triage_eval` 实现多步 Function Calling 归因（8 图 FAIL 自动下钻 `query_bad_cases` 定位 `person` 漏检）与后置防幻觉核验；16 项基准评测门禁全过（工具选择、Schema 合法、证据溯源与安全兜底均为 100%） |
 | 持续集成与交付 | 内置 `Dockerfile`（非 root 用户 + `HEALTHCHECK`）与 `docker-compose.yml` 一键部署；配置 `.github/workflows/ci.yml` 三段流水线（离线单测与 16 项 Agent 评测门禁、12 项 Playwright 浏览器 E2E、真实 Docker 镜像构建与容器接口冒烟） |
 | 性能与压测 | 本地 `127.0.0.1:8765/predict` HTTP 推理服务；JMeter 固定 50 图 1→64 逐级并发及单并发恢复共 29,172 请求 0 失败；32 并发通过 500 ms 预设基线，64 并发 P95 达 664.70 ms（主因为单卡 GPU 锁串行排队，纯推理 P50 5.15 ms），恢复单并发 P95 降至 13.00 ms |
@@ -50,18 +53,22 @@ src/detection_eval/
   evaluation.py              固定数据推理、官方 COCOeval 与错例导出
   robustness.py              确定性同尺寸光度扰动（按 image_id 派生 seed）
   regression.py              可比性协议校验、允许变更白名单与质量门禁
-  service.py                 FastAPI 原始图像字节 HTTP 推理服务（含 GPU 互斥锁）
+  service.py                 FastAPI 原始图像字节 HTTP 推理服务（支持串行与 Dynamic Batching 动态微批）
+  adapters.py                统一 DetectorAdapter 插件协议（本地 YOLO / 远程黑盒 HTTP / ONNX）
+  storage.py                 SQLAlchemy 2.0 多数据库索引存储（复合索引错例库 + 共享任务状态表）
+  celery_queue.py            Redis + Celery 多 Worker 分布式任务调度与撤回接口
+  gate_notify.py             可配置 YAML 多测试集门禁与飞书卡片 / 钉钉加签 Webhook 告警闭环
   performance.py             分位数延迟、吞吐量与分阶段耗时统计
-  platform_api.py            可视化平台后端接口（任务管理、错例图校验、AI 归因接口、产物下载）
-  platform_jobs.py           SQLite 持久化任务队列、阶段调度与子进程树取消
+  platform_api.py            可视化平台后端接口（任务管理、错例图校验、AI 归因接口、公网只读保护）
+  platform_jobs.py           持久化任务队列、阶段调度与子进程树取消
   platform_media.py          冻结数据哈希核验与原图安全读取
   triage_tools.py            OpenAI 兼容 Function Calling 只读工具集与白名单安全分发器
   triage_agent.py            多步归因 Agent 编排器（离线确定性 / OpenAI 兼容）与防幻觉证据核验
   triage_eval.py             16 项 Agent 自动化评测基准（路由、错参自纠、安全拦截、幻觉捕获）
-scripts/                     命令行分阶段入口、平台服务、报告生成、AI 归因评测与 JMeter 驱动
-tests/                       175 项 pytest + 17 子测试（含 tests/e2e/ Playwright POM 端到端套件）
-.github/workflows/ci.yml     GitHub Actions 持续测试与 Docker 容器冒烟流水线
-Dockerfile / docker-compose  非 root 容器镜像与一键编排部署配置
+scripts/                     命令行分阶段入口、平台服务、动态微批压测、门禁告警与 JMeter 驱动
+tests/                       184 项 pytest + 17 子测试（含 tests/e2e/ Playwright POM 端到端套件）
+.github/workflows/ci.yml     GitHub Actions 持续测试、告警验证与双 Dockerfile 容器冒烟流水线
+Dockerfile / docker-compose  单机版与 PostgreSQL + Redis + Celery 多容器生产编排（docker-compose.prod.yml）
 docs/                        工程难点与故障排查记录、开源设计参考
 reports/                     关键实测汇总报告与总览图表
 ```
@@ -104,6 +111,8 @@ python -m pytest tests -q --junitxml=reports/tests/junit.xml
 python -m pytest tests/e2e -v                     # 单独运行 12 项 Playwright POM 端到端测试
 python scripts/evaluate_triage_agent.py eval      # 运行 16 项 AI 归因 Agent 自动化评测基准
 python scripts/evaluate_triage_agent.py diagnose --run-id 20261023-165336-08d265e7f0 --question "分析回归门禁失败原因"
+python scripts/ci_gate_notify.py --profile smoke_8_negative --run-id 20261023-165336-08d265e7f0 --dry-run
+python scripts/benchmark_dynamic_batch.py --requests 160 --batch-size 8 --max-wait-ms 10
 python scripts/build_report.py
 ```
 
@@ -129,6 +138,9 @@ JMeter 压测入口（便携安装 Apache JMeter 5.6.3 后可直接运行，自�
 ```bash
 docker compose up --build -d
 # 访问 http://127.0.0.1:8787  |  健康检查 http://127.0.0.1:8787/api/health
+
+# 或启动团队级多容器生产栈（PostgreSQL + Redis + FastAPI + 2x Celery Worker）：
+docker compose -f docker-compose.prod.yml up --build -d --scale celery-worker=2
 ```
 
 或使用原生 Docker 命令构建运行：
