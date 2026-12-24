@@ -34,7 +34,7 @@ jobs:
       - name: Run offline unit, API contract, regression gate & agent tests
         run: |
           mkdir -p ci-artifacts
-          pytest tests -m "not e2e" -v --junitxml=ci-artifacts/unit-junit.xml
+          pytest tests --ignore=tests/e2e -v --junitxml=ci-artifacts/unit-junit.xml
 
       - name: Run 16-case AI Triage Agent benchmark gate
         run: |
