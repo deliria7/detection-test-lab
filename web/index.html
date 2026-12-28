@@ -67,6 +67,7 @@
               <select id="triage-jmeter-id"></select>
               <label for="triage-question">归因问题</label>
               <textarea id="triage-question" rows="3" placeholder="例如：分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。">分析这次模型回归为什么触发门禁失败，并定位主要漏检类别。</textarea>
+              <label id="rag-option"><input id="triage-rag" type="checkbox" style="width:auto"> 本地 RAG 诊断（LangGraph + MCP）</label>
               <button class="button primary full-width" type="submit" id="triage-submit">运行 AI 归因诊断 →</button>
               <p id="triage-error" class="error-text" role="alert" hidden></p>
             </form>

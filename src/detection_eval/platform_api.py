@@ -210,6 +210,22 @@ def create_app(root=None, manager=None, start_worker=True, readonly_demo=None):
         if provider_mode not in {"auto", "deterministic", "openai"}:
             raise HTTPException(422, "provider_mode 仅支持 auto、deterministic 或 openai")
         try:
+            if params.get("rag") is True:
+                if readonly_demo:
+                    raise HTTPException(403, "本地 RAG 仅在本机平台启用")
+                if provider_mode != "deterministic":
+                    raise HTTPException(422, "本地 RAG 使用确定性工具规划与本地 Qwen 生成")
+                try:
+                    from detection_eval.triage_rag import CACHE, diagnose_with_rag
+                except ImportError as exc:
+                    raise HTTPException(503, "请安装 requirements-rag.txt") from exc
+                if not all((CACHE / file).is_file() for file in (
+                    "qwen/model.safetensors", "qwen/config.json", "qwen/tokenizer.json",
+                    "qwen/tokenizer_config.json", "bge-small-zh-v1.5/model_quantized.onnx",
+                    "bge-small-zh-v1.5/tokenizer.json",
+                )):
+                    raise HTTPException(503, "请先运行 scripts/prepare_triage_models.py")
+                return diagnose_with_rag(question.strip(), run_id, jmeter_run_id, root)
             agent = TriageAgent(reports_dir=root / "reports")
             return agent.diagnose(
                 question=question.strip(),

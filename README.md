@@ -1,5 +1,9 @@
 # 目标检测算法评测与自动化回归平台（detection-test-lab）
 
+[在线运行回归诊断](https://deliria7-detection-test-lab.hf.space/) · [本地安装与复测](docs/本地回归诊断.md)
+
+选择“8图门禁FAIL深挖”，LangGraph 通过 MCP 查询回归结果和漏检记录，再用 BGE 与 Qdrant 检索排查手册。Qwen 在原文范围内生成复查建议，实测指标直接取自报告。
+
 [![CI Quality Gate & Docker Smoke](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/deliria7/detection-test-lab/actions/workflows/ci.yml)
 [![Hugging Face Spaces Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-yellow)](https://huggingface.co/spaces/deliria7/detection-test-lab)
 

@@ -8,6 +8,7 @@ except ImportError:
     spaces = None
 
 import json
+import os
 from pathlib import Path
 import platform
 import sys
@@ -17,36 +18,30 @@ import zipfile
 
 import gradio as gr
 
-try:
-    from detection_eval.triage_agent import TriageAgent
-    from detection_eval.triage_eval import (
-        DEFAULT_JMETER_RUN_ID,
-        FAIL_8IMG_RUN_ID,
-        run_triage_eval,
-    )
-    from detection_eval.triage_tools import (
-        get_jmeter_bottleneck,
-        get_regression_summary,
-        get_robustness_summary,
-        list_triage_runs,
-        query_bad_cases,
-    )
-except ImportError:
-    from triage_agent import TriageAgent
-    from triage_eval import (
-        DEFAULT_JMETER_RUN_ID,
-        FAIL_8IMG_RUN_ID,
-        run_triage_eval,
-    )
-    from triage_tools import (
-        get_jmeter_bottleneck,
-        get_regression_summary,
-        get_robustness_summary,
-        list_triage_runs,
-        query_bad_cases,
-    )
-
 APP_DIR = Path(__file__).resolve().parent
+PROJECT = APP_DIR if (APP_DIR / "src").is_dir() else APP_DIR.parents[1]
+sys.path.insert(0, str(PROJECT / "src"))
+sys.path.insert(0, str(PROJECT / "scripts"))
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
+
+from detection_eval.triage_agent import TriageAgent
+from detection_eval.triage_eval import DEFAULT_JMETER_RUN_ID, FAIL_8IMG_RUN_ID, run_triage_eval
+from detection_eval.triage_tools import (
+    get_jmeter_bottleneck, get_regression_summary, get_robustness_summary,
+    list_triage_runs, query_bad_cases,
+)
+from prepare_triage_models import main as prepare_models
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def prepare_rag():
+    prepare_models()
+    from detection_eval.triage_rag import diagnose_with_rag
+    return diagnose_with_rag
+
+
 GITHUB_REPO_URL = "https://github.com/deliria7/detection-test-lab"
 
 PRESETS: dict[str, dict[str, str]] = {
@@ -88,7 +83,7 @@ def resolve_reports_dir() -> Path:
 
     zip_path = APP_DIR / "demo_reports.zip"
     if zip_path.is_file():
-        extract_root = Path(tempfile.gettempdir()) / "detection_test_lab_hf_reports"
+        extract_root = Path(tempfile.gettempdir()) / "detection_test_lab_hf_reports" / "reports"
         marker = extract_root / "regression" / "comparison.json"
         if not marker.is_file():
             extract_root.mkdir(parents=True, exist_ok=True)
@@ -161,7 +156,7 @@ def _build_overview_data() -> tuple[str, list[list[Any]], list[list[Any]], list[
         f"### 项目核心实测指标一览（数据源：固定 COCO val2017 子集 · [GitHub 完整代码仓库]({GITHUB_REPO_URL})）\n\n"
         f"- **固定数据审计**：`{audit.get('requested_images', 500)}` 张图像、`{audit.get('coco_annotations', 3699)}` 条原始 COCO 标注（含 50 crowd）、`3,649` 个非 crowd 目标框、覆盖 `{audit.get('covered_coco_category_count', 79)}` 类，绑定图像与标注 SHA-256。\n"
         f"- **正式 COCOeval 对照**：YOLO11n `mAP50–95 = {_pct(base.get('coco', {}).get('map'))}` vs YOLO11s `mAP50–95 = {_pct(cand.get('coco', {}).get('map'))}`。\n"
-        f"- **工程质量门禁**：176 项 `pytest` + 12 项 `Playwright` POM 端到端测试 + 16 项 AI Agent 防幻觉基准 + GitHub Actions 三段流水线（含真实 Docker 容器冒烟）全绿通过。\n"
+        f"- **工程质量门禁**：覆盖 pytest、Playwright 浏览器操作和 16 项 Agent 评测。\n"
         f"- **性能压测闭环**：JMeter 固定 50 图 `1→64` 并发及单并发恢复共 **29,172 请求 0 失败**，定位 64 并发 P95 `664.70 ms` 单卡 GPU 锁排队瓶颈，单并发恢复 `13.00 ms`。"
     )
 
@@ -235,25 +230,26 @@ def _build_overview_data() -> tuple[str, list[list[Any]], list[list[Any]], list[
     return overview_md, model_rows, reg_rows, rob_rows, jm_rows
 
 
-def run_triage_ui(
+def _diagnose(
     question: str,
     run_id: str,
     jmeter_run_id: str,
+    enhanced: bool,
 ) -> tuple[str, list[list[Any]], list[list[Any]], dict[str, Any]]:
     q = (question or "").strip()
     if not q:
         return "⚠️ 请输入归因问题，或点击上方预设场景按钮。", [], [], {}
 
-    agent = TriageAgent(reports_dir=REPORTS_DIR)
-    res = agent.diagnose(
-        question=q,
-        run_id=(run_id or "default").strip(),
-        jmeter_run_id=(jmeter_run_id or DEFAULT_JMETER_RUN_ID).strip(),
-        provider_mode="deterministic",
-    )
+    if len(q) > 500:
+        raise gr.Error("问题请控制在 500 字以内。")
+    args = (q, (run_id or "default").strip(), (jmeter_run_id or DEFAULT_JMETER_RUN_ID).strip())
+    if enhanced:
+        res = prepare_rag()(*args, root=REPORTS_DIR.parent)
+    else:
+        res = TriageAgent(reports_dir=REPORTS_DIR).diagnose(*args, provider_mode="deterministic")
 
     grounding = res.get("grounding_check", {})
-    g_badge = "✅ 证据溯源核验通过（0 幻觉）" if grounding.get("passed") else "❌ 检测到幻觉/契约违规"
+    g_badge = "✅ 报告证据核验通过" if grounding.get("passed") else "⚠️ 证据核验未通过"
     v_badge = VERDICT_LABELS.get(res.get("verdict", ""), res.get("verdict", ""))
 
     causes_md = "\n".join(f"- {c}" for c in res.get("root_causes", [])) or "- 无"
@@ -267,6 +263,22 @@ def run_triage_ui(
         f"#### 根因定位\n{causes_md}\n\n"
         f"#### 工程处理建议\n{actions_md}"
     )
+
+    if enhanced:
+        rag = res["rag"]
+        gen = rag["generation"]
+        summary_md += "\n\n#### 知识库复查建议 · LangGraph / MCP / RAG\n"
+        if gen:
+            label = "手册原文" if gen["fallback"] else gen["model"] + " 约束生成"
+            summary_md += f"**{label}** · {gen['suggestion']}\n\n"
+            summary_md += "**BGE 向量检索 · Qdrant**（按相关度排列，建议取自首段）\n\n"
+            for hit in rag["retrieved"]:
+                summary_md += f"- **{hit['title']}** · 相似度 {hit['score']:.3f} · {hit['text']}\n"
+            summary_md += f"\n[查看排查手册原文]({GITHUB_REPO_URL}/blob/main/docs/回归诊断手册.md)"
+        else:
+            summary_md += "缺少可核验的报告或相关资料，已跳过生成。"
+    else:
+        summary_md += "\n\n以上为报告预览。点击场景或运行诊断，可查看实时知识库引用。"
 
     trace_rows = [
         [
@@ -292,6 +304,10 @@ def run_triage_ui(
     ]
 
     return summary_md, trace_rows, evidence_rows, res
+
+
+def run_triage_ui(question: str, run_id: str, jmeter_run_id: str):
+    return _diagnose(question, run_id, jmeter_run_id, True)
 
 
 def apply_preset(preset_name: str) -> tuple[str, str, str, str, list[list[Any]], list[list[Any]], dict[str, Any]]:
@@ -391,10 +407,10 @@ def build_demo() -> gr.Blocks:
     reg_choices = [r["run_id"] for r in discovered["regression_runs"]] or ["default"]
     jm_choices = [j["run_id"] for j in discovered["jmeter_runs"]] or [DEFAULT_JMETER_RUN_ID]
 
-    init_md, init_trace, init_ev, init_raw = run_triage_ui(
+    init_md, init_trace, init_ev, init_raw = _diagnose(
         PRESETS["8图门禁FAIL深挖"]["question"],
         PRESETS["8图门禁FAIL深挖"]["run_id"],
-        PRESETS["8图门禁FAIL深挖"]["jmeter_run_id"],
+        PRESETS["8图门禁FAIL深挖"]["jmeter_run_id"], False,
     )
     ov_md, model_rows, reg_rows, rob_rows, jm_rows = _build_overview_data()
     bc_md, bc_hint_rows, bc_cat_rows, bc_ex_rows = filter_bad_cases_ui("500 图基线 · YOLO11n", "全部", "全部", 10)
@@ -402,15 +418,13 @@ def build_demo() -> gr.Blocks:
 
     with gr.Blocks(title="检测实验室 · 目标检测评测与 AI 归因平台") as demo:
         gr.Markdown(
-            f"# 🔬 检测实验室 · 目标检测评测、回归门禁与 AI 归因诊断平台\n"
-            f"在线实时演示环境（离线确定性多步 Function Calling · 防幻觉溯源核验 · 16 项自动化评测基准）。"
-            f"完整工程源码（含 FastAPI 7 页面平台、12 项 Playwright POM E2E、Dockerfile 与全绿 GitHub Actions CI）见 "
-            f"[deliria7/detection-test-lab]({GITHUB_REPO_URL})。"
+            f"# 目标检测回归诊断 Agent\n"
+            f"LangGraph 编排 · MCP 工具调用 · BGE 与 Qdrant 检索 · Qwen 约束生成　[GitHub 源码]({GITHUB_REPO_URL})"
         )
 
         with gr.Tabs():
             with gr.Tab("✦ AI 归因诊断（实时交互）"):
-                gr.Markdown("点击下方任意预设场景，或输入自定义问题（也可尝试输入 `../../etc/passwd` 测试路径穿越拦截）：")
+                gr.Markdown("点击场景即可查询实测报告并查看手册引用。首次请求需加载模型，请稍候。")
                 with gr.Row():
                     btn_p1 = gr.Button("8图门禁FAIL深挖", variant="primary")
                     btn_p2 = gr.Button("500图主回归体检")
@@ -436,7 +450,7 @@ def build_demo() -> gr.Blocks:
                     value=PRESETS["8图门禁FAIL深挖"]["question"],
                     lines=2,
                 )
-                submit_btn = gr.Button("运行 AI 归因诊断 →", variant="primary")
+                submit_btn = gr.Button("运行 RAG 诊断 →", variant="primary")
 
                 triage_summary_out = gr.Markdown(value=init_md)
                 gr.Markdown("#### Function Calling 多步工具调用链路")
@@ -455,7 +469,7 @@ def build_demo() -> gr.Blocks:
                     raw_json_out = gr.JSON(value=init_raw)
 
                 submit_btn.click(
-                    fn=run_triage_ui,
+                    fn=run_triage_ui, api_name="diagnose", concurrency_id="rag", concurrency_limit=1,
                     inputs=[question_in, run_id_in, jm_id_in],
                     outputs=[triage_summary_out, trace_table, evidence_table, raw_json_out],
                 )
@@ -466,7 +480,7 @@ def build_demo() -> gr.Blocks:
                     (btn_p4, "JMeter 64并发瓶颈"),
                 ):
                     btn.click(
-                        fn=lambda n=name: apply_preset(n),
+                        fn=lambda n=name: apply_preset(n), concurrency_id="rag", concurrency_limit=1,
                         inputs=[],
                         outputs=[
                             question_in,

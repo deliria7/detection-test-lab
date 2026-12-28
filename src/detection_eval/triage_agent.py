@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import json
 import os
+import re
+from collections.abc import Callable
 from pathlib import Path
 import time
 from typing import Any, Protocol
@@ -226,7 +228,7 @@ class DeterministicTriageProvider:
         pure_question = question.split("\n[上下文参数]", 1)[0]
         q = pure_question.lower()
         intents: set[str] = set()
-        if any(k in q for k in ("全面", "综合", "体检", "全部", "整体", "全量", "full", "all")):
+        if any(k in q for k in ("全面", "综合", "体检", "全部", "整体", "全量", "full")) or re.search(r"\ball\b", q):
             return {"regression", "robustness", "jmeter"}
         if any(k in q for k in ("鲁棒", "扰动", "噪声", "模糊", "亮度", "变暗", "noise", "blur", "robust")):
             intents.add("robustness")
@@ -583,10 +585,12 @@ class TriageAgent:
         reports_dir: Path = DEFAULT_REPORTS_DIR,
         provider: AgentModelProvider | None = None,
         max_steps: int = 6,
+        dispatcher: Callable | None = None,
     ) -> None:
         self.reports_dir = Path(reports_dir)
         self.provider = provider
         self.max_steps = max_steps
+        self.dispatcher = dispatcher or (lambda name, args: dispatch_tool(name, args, reports_dir=self.reports_dir))
 
     def diagnose(
         self,
@@ -653,7 +657,7 @@ class TriageAgent:
 
                 for req in turn.tool_calls:
                     t0 = time.perf_counter()
-                    dispatch_resp = dispatch_tool(req.name, req.arguments, reports_dir=self.reports_dir)
+                    dispatch_resp = self.dispatcher(req.name, req.arguments)
                     elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
                     tool_trace.append(
                         {
