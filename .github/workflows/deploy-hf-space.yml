@@ -6,11 +6,9 @@ on:
     branches: [main]
     paths:
       - "src/**"
-      - "web/**"
-      - "scripts/serve_platform.py"
+      - "docs/回归诊断手册.md"
+      - "scripts/prepare_triage_models.py"
       - "scripts/deploy_hf_space.py"
-      - "Dockerfile.hf"
-      - "requirements-hf.txt"
       - "deploy/hf_space/**"
       - "reports/**"
 
@@ -46,4 +44,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
-        run: python scripts/deploy_hf_space.py --space-id "$HF_SPACE_ID"
+        run: |
+          python -m pip install "huggingface_hub>=1.10,<2"
+          python scripts/deploy_hf_space.py --space-id "$HF_SPACE_ID"

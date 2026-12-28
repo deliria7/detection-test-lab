@@ -1,118 +1,63 @@
-"""组装 Hugging Face Spaces 干净部署包并可选推送至指定 Space 仓库。
-
-用法示例：
-  # 仅本地校验打包目录（无需 Token）
-  python scripts/deploy_hf_space.py --dry-run
-
-  # 推送到 Hugging Face Spaces（需设置 HF_TOKEN 环境变量）
-  $env:HF_TOKEN="hf_xxxxxxxx"
-  python scripts/deploy_hf_space.py --space-id <你的HF用户名>/detection-test-lab
-"""
-
-from __future__ import annotations
-
+"""Stage the Gradio Space and publish a normal commit, preserving remote history."""
 import argparse
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def _tracked_files_under(rel_dir: str) -> list[Path]:
-    out = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", rel_dir],
-        text=True,
-        encoding="utf-8",
-    )
-    files: list[Path] = []
-    for line in out.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        p = ROOT / line
-        if p.is_file():
-            files.append(p)
-    return files
+# Only the same public report subset as the original Space.
+REPORTS = (
+    "dataset_audit.json",
+    "baseline/metrics.json", "baseline/per_class.csv", "baseline/bad_cases.csv",
+    "candidate_yolo11s/metrics.json", "candidate_yolo11s/per_class.csv", "candidate_yolo11s/bad_cases.csv",
+    "regression/comparison.json", "robustness_yolo11n/summary.json",
+    "performance/summary.json", "tests/junit.xml", "jmeter/20261103-134816/summary.json",
+    "platform_runs/20261023-165336-08d265e7f0/regression/comparison.json",
+    "platform_runs/20261023-165336-08d265e7f0/evaluation_s/smoke_8/bad_cases.csv",
+    "triage_eval/summary.json",
+)
 
 
 def stage_hf_bundle(target_dir: Path) -> list[str]:
-    """按 Hugging Face Spaces Docker SDK 规范组装最小纯净部署目录。"""
-    target_dir.mkdir(parents=True, exist_ok=True)
-    copied: list[str] = []
-
-    def copy_file(src: Path, dst_rel: str) -> None:
-        dst = target_dir / dst_rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-        copied.append(dst_rel)
-
-    # Space 必需根文件：带 YAML Frontmatter 的 README.md + 轻量 Dockerfile + 依赖
-    copy_file(ROOT / "deploy/hf_space/README.md", "README.md")
-    copy_file(ROOT / "Dockerfile.hf", "Dockerfile")
-    copy_file(ROOT / "requirements-hf.txt", "requirements-hf.txt")
-
-    # 仅拷贝 Git 跟踪的运行所需目录，绝不带入本地临时文件、权重或大体积原始数据
-    for folder in ("src", "scripts", "web", "configs", "reports"):
-        for src in _tracked_files_under(folder):
-            rel = src.relative_to(ROOT).as_posix()
-            # 跳过仅限 GitHub 的部署脚本本身及无用大文件
-            if rel.startswith("reports/platform_acceptance/"):
-                continue
-            copy_file(src, rel)
-
-    return sorted(copied)
+    files = {name: ROOT / "deploy/hf_space" / name for name in ("app.py", "README.md", "requirements.txt")}
+    for name in ("__init__", "matching", "triage_tools", "triage_agent", "triage_eval", "triage_mcp", "triage_rag"):
+        rel = f"src/detection_eval/{name}.py"
+        files[rel] = ROOT / rel
+    for rel in ("scripts/prepare_triage_models.py", "docs/回归诊断手册.md"):
+        files[rel] = ROOT / rel
+    for rel, src in files.items():
+        dest = target_dir / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+    with ZipFile(target_dir / "demo_reports.zip", "w") as archive:
+        for rel in REPORTS:
+            archive.writestr(ZipInfo(rel), (ROOT / "reports" / rel).read_bytes(), compress_type=ZIP_DEFLATED)
+    return [*files, "demo_reports.zip"]
 
 
-def push_to_hf_space(bundle_dir: Path, space_id: str, token: str) -> None:
-    if "/" not in space_id:
-        raise ValueError(f"space_id 格式应为 '<username>/<space_name>'，收到: {space_id!r}")
-    username = space_id.split("/", 1)[0]
-    remote_url = f"https://{username}:{token}@huggingface.co/spaces/{space_id}"
-
-    def run_git(*args: str) -> None:
-        subprocess.check_call(
-            ["git", "-c", "http.proxy=", "-c", "https.proxy=", *args],
-            cwd=str(bundle_dir),
-        )
-
-    run_git("init", "-b", "main")
-    run_git("config", "user.name", "detection-test-lab-deploy")
-    run_git("config", "user.email", "deploy@users.noreply.github.com")
-    run_git("add", "-A")
-    run_git("commit", "-m", "deploy: sync detection-test-lab demo to Hugging Face Space")
-    run_git("push", "--force", remote_url, "main")
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="打包并部署 detection-test-lab 至 Hugging Face Spaces")
-    parser.add_argument("--space-id", default=os.environ.get("HF_SPACE_ID", ""), help="如 username/detection-test-lab")
-    parser.add_argument("--dry-run", action="store_true", help="仅验证打包清单，不执行远程推送")
+def main():
+    parser = argparse.ArgumentParser(description="Publish the Gradio regression diagnosis demo")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--space-id", default=os.environ.get("HF_SPACE_ID"))
     args = parser.parse_args()
-
-    with tempfile.TemporaryDirectory(prefix="hf_space_bundle_") as tmp:
-        bundle_dir = Path(tmp)
-        files = stage_hf_bundle(bundle_dir)
-        total_kb = sum((bundle_dir / f).stat().st_size for f in files) / 1024
-        print(f"Prepared HF Space bundle: {len(files)} files ({total_kb:.1f} KiB)")
-
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        names = stage_hf_bundle(folder)
+        print(f"Prepared {len(names)} files, including {len(REPORTS)} reports.")
         if args.dry_run:
-            for item in files[:12]:
-                print("  +", item)
-            if len(files) > 12:
-                print(f"  ... ({len(files) - 12} more files)")
-            return 0
-
-        token = os.environ.get("HF_TOKEN", "").strip()
-        if not args.space_id or not token:
-            raise SystemExit("缺少 --space-id（或 HF_SPACE_ID）与 HF_TOKEN 环境变量，无法推送。")
-
-        push_to_hf_space(bundle_dir, args.space_id.strip(), token)
-        print(f"Deployed successfully -> https://huggingface.co/spaces/{args.space_id.strip()}")
-        return 0
+            print(*names, sep="\n")
+            return
+        if not args.space_id:
+            parser.error("Provide --space-id or HF_SPACE_ID")
+        from huggingface_hub import HfApi
+        api = HfApi(token=True)
+        parent = api.space_info(args.space_id).sha
+        commit = api.upload_folder(repo_id=args.space_id, repo_type="space", folder_path=folder,
+                                   parent_commit=parent, commit_message="Update public regression diagnosis demo")
+        print(commit.commit_url)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
